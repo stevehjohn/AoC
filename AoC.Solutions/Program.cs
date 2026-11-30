@@ -24,6 +24,8 @@ public static class Program
 
         var count = 0;
 
+        var stars = 0;
+
         int? previousYear = null;
 
         var showAnswer = false;
@@ -202,6 +204,8 @@ public static class Program
                 totalMs += (long) microseconds;
 
                 count++;
+
+                stars += GetStarCount(year, day, part);
             }
         }
 
@@ -209,7 +213,7 @@ public static class Program
 
         WriteYearSummary(yearMs);
 
-        Console.WriteLine($" {count} puzzle{(count != 1 ? "s" : string.Empty)} solved in {totalMs / 1_000_000d:N3}s.\n");
+        Console.WriteLine($" {count} puzzle{(count != 1 ? "s" : string.Empty)} solved in {totalMs / 1_000_000d:N3}s, stars awarded: {stars}.\n");
 
         if (arguments.Length > 0)
         {
@@ -218,6 +222,20 @@ public static class Program
                 UpdateResults(results);
             }
         }
+    }
+
+    private static int GetStarCount(int year, int day, char part)
+    {
+        var lastDay = year < 2025 ? 25 : 12;
+
+        if (day < 1 || day > lastDay || part is not ('1' or '2'))
+        {
+            return 0;
+        }
+
+        return day == lastDay
+            ? part == '1' ? 2 : 0
+            : 1;
     }
 
     private static string ParseAnswer(Solution instance, string answer)
