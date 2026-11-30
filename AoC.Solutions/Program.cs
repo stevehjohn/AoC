@@ -307,18 +307,14 @@ public static class Program
             }
         }
 
-        if (updated == 0)
-        {
-            Console.WriteLine(" No times were quicker, will not update results.md.\n");
-        }
-        else
-        {
-            RecalculateTotals(file);
+        RecalculateTotals(file);
 
+        if (! File.ReadAllLines(resultsFileName).SequenceEqual(file))
+        {
             File.WriteAllLines(resultsFileName, file);
-
-            Console.WriteLine($" {updated} time(s) were updated in results.md.\n");
         }
+
+        Console.WriteLine(updated == 0 ? " No times were quicker.\n" : $" {updated} time(s) were updated in results.md.\n");
     }
 
     private static void RecalculateTotals(List<string> file)
@@ -331,13 +327,15 @@ public static class Program
 
         var puzzles = 0;
 
+        var stars = 0;
+
         for (var i = 0; i < file.Count; i++)
         {
             var line = file[i];
 
             if (line.Contains("solved in"))
             {
-                file[i] = $" {puzzles} puzzle{(puzzles != 1 ? "s" : string.Empty)} solved in {overall / 1_000_000d:N3}s.";
+                file[i] = $" {puzzles} puzzle{(puzzles != 1 ? "s" : string.Empty)} solved in {overall / 1_000_000d:N3}s, stars awarded: {stars}.";
             }
 
             if (line.StartsWith(" 20") && year == 0)
@@ -351,11 +349,17 @@ public static class Program
             {
                 var time = int.FastParse(line[12..].Split(' ', StringSplitOptions.TrimEntries)[0][..^2]);
 
+                var day = int.FastParse(line[6..8].Trim());
+
+                var part = line[9];
+
                 sum += time;
 
                 overall += time;
 
                 puzzles++;
+
+                stars += GetStarCount(year, day, part);
             }
 
             if (line.StartsWith("     ") && year != 0)

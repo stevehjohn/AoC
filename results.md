@@ -557,5 +557,5 @@ Tests performed on a 2023 MacBook Pro.
             -------------
             50.467ms     
 
- 514 puzzles solved in 3.282s.
+ 514 puzzles solved in 3.282s, stars awarded: 524.
 ```
