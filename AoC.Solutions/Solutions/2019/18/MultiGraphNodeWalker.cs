@@ -13,25 +13,25 @@ public class MultiGraphNodeWalker : INodeWalker
 
     public int VisitedCount => _visited.Count;
 
-    public string Signature 
+    public string Signature
     {
         get
         {
             var builder = new StringBuilder();
 
-            builder.Append(AllVisited.First());
+            builder.Append(_graphIndex);
 
-            if (AllVisited.Count > 2)
+            foreach (var node in _graphNodes)
             {
-                var ordered = AllVisited.GetRange(1, AllVisited.Count - 2).Distinct().OrderBy(c => c).ToArray();
-
-                for (var i = 0; i < ordered.Length; i++)
-                {
-                    builder.Append(ordered[i]);
-                }
+                builder.Append(node.Name);
             }
-            
-            builder.Append(AllVisited.Last());
+
+            builder.Append('|');
+
+            foreach (var item in _visited.OrderBy(c => c))
+            {
+                builder.Append(item);
+            }
 
             return builder.ToString();
         }
@@ -46,7 +46,7 @@ public class MultiGraphNodeWalker : INodeWalker
     public MultiGraphNodeWalker(Graph[] graphs, int startGraphIndex)
     {
         _graphs = graphs;
-        
+
         _graphNodes = new Node[_graphs.Length];
 
         for (var i = 0; i < graphs.Length; i++)
@@ -61,36 +61,41 @@ public class MultiGraphNodeWalker : INodeWalker
         AllVisited = [_graphNodes[_graphIndex].Name];
     }
 
-    private MultiGraphNodeWalker(MultiGraphNodeWalker previous, Node node, int distance)
-    {
-        _graphs = previous._graphs;
-     
-        _graphNodes = [.. previous._graphNodes];
-
-        _graphIndex = previous._graphIndex;
-       
-        _graphNodes[_graphIndex] = node;
-
-        _visited = [..previous._visited, node.Name];
-
-        AllVisited = [..previous.AllVisited, node.Name];
-
-        Steps = previous.Steps + distance;
-    }
-
     private MultiGraphNodeWalker(MultiGraphNodeWalker previous, int newGraphIndex)
     {
         _graphs = previous._graphs;
-     
+
         _graphNodes = [.. previous._graphNodes];
 
         _graphIndex = newGraphIndex;
 
-        _visited = [..previous._visited, (char) ('1' + newGraphIndex)];
+        _visited = [.. previous._visited, (char) ('1' + newGraphIndex)];
 
-        AllVisited = [..previous.AllVisited, (char) ('1' + newGraphIndex)];
+        AllVisited = [.. previous.AllVisited, (char) ('1' + newGraphIndex)];
 
         Steps = previous.Steps;
+    }
+
+    private MultiGraphNodeWalker(MultiGraphNodeWalker previous, Node node, int distance, HashSet<char> blockers)
+    {
+        _graphs = previous._graphs;
+
+        _graphNodes = [.. previous._graphNodes];
+
+        _graphIndex = previous._graphIndex;
+
+        _graphNodes[_graphIndex] = node;
+
+        _visited = [.. previous._visited, node.Name];
+
+        AllVisited =
+        [
+            .. previous.AllVisited,
+            .. blockers ?? [],
+            node.Name
+        ];
+
+        Steps = previous.Steps + distance;
     }
 
     public List<INodeWalker> Walk()
@@ -114,17 +119,9 @@ public class MultiGraphNodeWalker : INodeWalker
                 _graphs[_graphIndex].Doors.TryGetValue($"{_graphNodes[_graphIndex].Name}{child.Name}", out blockers);
             }
 
-            if (blockers != null)
-            {
-                foreach (var blocker in blockers)
-                {
-                    AllVisited.Add(blocker);
-                }
-            }
-
-            newWalkers.Add(new MultiGraphNodeWalker(this, child, distance));
+            newWalkers.Add(new MultiGraphNodeWalker(this, child, distance, blockers));
         }
-        
+
         newWalkers.AddRange(AddAlternateGraphWalkers());
 
         return newWalkers;
@@ -166,7 +163,7 @@ public class MultiGraphNodeWalker : INodeWalker
                 return true;
             }
         }
-        
+
         return false;
     }
 }
