@@ -164,10 +164,13 @@ public abstract class Base : Solution
                     length--;
 
                     continue;
+
                 case '#':
                     return;
+
                 default:
                     length = TeleportFlat(position, xD, yD, length);
+
                     break;
             }
         }
@@ -268,7 +271,7 @@ public abstract class Base : Solution
             {
                 var neighbour = Neighbour(face, direction);
 
-                if (!faces.Contains(neighbour))
+                if (! faces.Contains(neighbour))
                 {
                     continue;
                 }
@@ -314,7 +317,6 @@ public abstract class Base : Solution
 
                 var targetOrientation = orientations[target];
 
-                // After crossing the fold, forward points opposite the old face normal.
                 var newDirection = 0;
 
                 while (newDirection < 4 && GetVector(targetOrientation, newDirection) != -orientation.Normal)
@@ -417,6 +419,7 @@ public abstract class Base : Solution
         var newPoint = new Point(point);
 
         newPoint.X += xD;
+
         newPoint.Y += yD;
 
         if (IsCube)
