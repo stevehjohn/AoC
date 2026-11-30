@@ -1,4 +1,5 @@
-﻿using AoC.Solutions.Common;
+﻿using System.Numerics;
+using AoC.Solutions.Common;
 using AoC.Solutions.Exceptions;
 using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
@@ -11,7 +12,13 @@ public abstract class Base : Solution
 
     protected bool IsCube { get; set; }
 
-    private const int FaceSize = 50;
+    private readonly record struct Orientation(Vector3 Right, Vector3 Down, Vector3 Normal);
+
+    private readonly record struct Transition(int X, int Y, char Direction);
+
+    private Transition[,,] _cubeEdges;
+
+    private static readonly char[] Directions = ['R', 'D', 'L', 'U'];
 
     private char[,] _map;
 
@@ -71,6 +78,11 @@ public abstract class Base : Solution
 
     protected void WalkPath()
     {
+        if (IsCube)
+        {
+            BuildCube();
+        }
+
         var previous = 0;
 
         for (var i = 0; i < _path.Length; i++)
@@ -137,7 +149,7 @@ public abstract class Base : Solution
 
             if (IsCube && (position.X < 0 || position.X == _width || position.Y < 0 || position.Y == _height || _map[position.X, position.Y] == '\0'))
             {
-                length = Teleport3D(position, length);
+                length = Teleport3D(length);
 
                 continue;
             }
@@ -185,74 +197,219 @@ public abstract class Base : Solution
         return length;
     }
 
-    private int Teleport3D(Point position, int length)
+    private int Teleport3D(int length)
     {
-        var segmentPosition = new Point(position.X % FaceSize, position.Y % FaceSize);
+        var transition = _cubeEdges[_position.X, _position.Y, DirectionIndex(_direction)];
 
-        var newSegment = new Point(position.X < 0 ? -1 : position.X / FaceSize, position.Y < 0 ? -1 : position.Y / FaceSize);
-
-        (position, var newDirection) = Wrap3D(newSegment, segmentPosition);
-
-        if (_map[position.X, position.Y] == '#')
+        if (_map[transition.X, transition.Y] == '#')
         {
             return 0;
         }
 
-        _position = position;
+        _position = new Point(transition.X, transition.Y);
 
-        _direction = newDirection;
+        _direction = transition.Direction;
 
         return length - 1;
     }
 
-    private (Point Position, char NewDirection) Wrap3D(Point newSegment, Point segmentPosition)
+    private void BuildCube()
     {
-        return (newSegment.X, newSegment.Y, _direction) switch
+        var tileCount = 0;
+
+        foreach (var tile in _map)
         {
-            (0, 0, 'L') => (GetPositionInNewSegment(0, 2, 'L', segmentPosition.Y), 'R'), // ✓
-            (1, -1, 'U') => (GetPositionInNewSegment(0, 3, 'L', segmentPosition.X, false), 'R'), // ✓
-            (2, -1, 'U') => (GetPositionInNewSegment(0, 3, 'D', segmentPosition.X, false), 'U'), // ✓
-            (3, 0, 'R') => (GetPositionInNewSegment(1, 2, 'R', segmentPosition.Y), 'L'), // ✓
-            (2, 1, 'D') => (GetPositionInNewSegment(1, 1, 'R', segmentPosition.X, false), 'L'), // ✓
-            (2, 1, 'R') => (GetPositionInNewSegment(2, 0, 'D', segmentPosition.Y, false), 'U'), // ✓
-            (2, 2, 'R') => (GetPositionInNewSegment(2, 0, 'R', segmentPosition.Y), 'L'), // ✓
-            (1, 3, 'D') => (GetPositionInNewSegment(0, 3, 'R', segmentPosition.X, false), 'L'), // ✓
-            (1, 3, 'R') => (GetPositionInNewSegment(1, 2, 'D', segmentPosition.Y, false), 'U'), // ✓
-            (0, 4, 'D') => (GetPositionInNewSegment(2, 0, 'U', segmentPosition.X, false), 'D'), // ✓
-            (-1, 3, 'L') => (GetPositionInNewSegment(1, 0, 'U', segmentPosition.Y, false), 'D'), // ✓
-            (-1, 2, 'L') => (GetPositionInNewSegment(1, 0, 'L', segmentPosition.Y), 'R'), // ✓
-            (0, 1, 'U') => (GetPositionInNewSegment(1, 1, 'L', segmentPosition.X, false), 'R'), // ✓
-            (0, 1, 'L') => (GetPositionInNewSegment(0, 2, 'U', segmentPosition.Y, false), 'D'), // ✓
-            _ => throw new PuzzleException("Cannot 3D teleport.")
+            if (tile != '\0')
+            {
+                tileCount++;
+            }
+        }
+
+        var size = (int) Math.Sqrt(tileCount / 6.0);
+
+        if (size == 0 || 6 * size * size != tileCount)
+        {
+            throw new PuzzleException("Invalid cube size.");
+        }
+
+        var faces = new HashSet<(int X, int Y)>();
+
+        for (var y = 0; y < _height; y += size)
+        {
+            for (var x = 0; x < _width; x += size)
+            {
+                if (_map[x, y] != '\0')
+                {
+                    faces.Add((x / size, y / size));
+                }
+            }
+        }
+
+        if (faces.Count != 6)
+        {
+            throw new PuzzleException("Expected six cube faces.");
+        }
+
+        var orientations = new Dictionary<(int X, int Y), Orientation>();
+
+        var start = faces.First();
+
+        orientations.Add(start, new Orientation(Vector3.UnitX, Vector3.UnitY, Vector3.UnitZ));
+
+        var queue = new Queue<(int X, int Y)>();
+
+        queue.Enqueue(start);
+
+        while (queue.TryDequeue(out var face))
+        {
+            var orientation = orientations[face];
+
+            for (var direction = 0; direction < 4; direction++)
+            {
+                var neighbour = Neighbour(face, direction);
+
+                if (!faces.Contains(neighbour))
+                {
+                    continue;
+                }
+
+                var folded = Fold(orientation, direction);
+
+                if (orientations.TryGetValue(neighbour, out var existing))
+                {
+                    if (existing != folded)
+                    {
+                        throw new PuzzleException("Inconsistent cube net.");
+                    }
+
+                    continue;
+                }
+
+                orientations.Add(neighbour, folded);
+
+                queue.Enqueue(neighbour);
+            }
+        }
+
+        if (orientations.Count != 6 ||
+            orientations.Values.Select(o => o.Normal).Distinct().Count() != 6)
+        {
+            throw new PuzzleException("Invalid cube net.");
+        }
+
+        var byNormal = orientations.ToDictionary(pair => pair.Value.Normal, pair => pair.Key);
+
+        _cubeEdges = new Transition[_width, _height, 4];
+
+        foreach (var (face, orientation) in orientations)
+        {
+            for (var direction = 0; direction < 4; direction++)
+            {
+                if (faces.Contains(Neighbour(face, direction)))
+                {
+                    continue;
+                }
+
+                var target = byNormal[GetVector(orientation, direction)];
+
+                var targetOrientation = orientations[target];
+
+                // After crossing the fold, forward points opposite the old face normal.
+                var newDirection = 0;
+
+                while (newDirection < 4 && GetVector(targetOrientation, newDirection) != -orientation.Normal)
+                {
+                    newDirection++;
+                }
+
+                if (newDirection == 4)
+                {
+                    throw new PuzzleException("Invalid cube transition.");
+                }
+
+                var entry = (newDirection + 2) & 3;
+
+                var sourceTangent = (direction & 1) == 0 ? orientation.Down : orientation.Right;
+
+                var targetTangent = (entry & 1) == 0 ? targetOrientation.Down : targetOrientation.Right;
+
+                var reverse = sourceTangent == -targetTangent;
+
+                for (var offset = 0; offset < size; offset++)
+                {
+                    var source = EdgePosition(face, direction, offset, size);
+
+                    var destination = EdgePosition(target, entry, reverse ? size - 1 - offset : offset, size);
+
+                    _cubeEdges[source.X, source.Y, direction] = new Transition(
+                        destination.X, destination.Y, Directions[newDirection]);
+                }
+            }
+        }
+    }
+
+    private static int DirectionIndex(char direction)
+    {
+        return direction switch
+        {
+            'R' => 0,
+            'D' => 1,
+            'L' => 2,
+            'U' => 3,
+            _ => throw new PuzzleException("Invalid direction.")
         };
     }
 
-    private static Point GetPositionInNewSegment(int x, int y, char edge, int delta, bool reverse = true)
+    private static (int X, int Y) Neighbour((int X, int Y) face, int direction)
     {
-        var position = new Point(x * FaceSize, y * FaceSize);
-
-        switch (edge)
+        return direction switch
         {
-            case 'U':
-                position.X += reverse ? FaceSize - 1 - delta : delta;
-                break;
+            0 => (face.X + 1, face.Y),
+            1 => (face.X, face.Y + 1),
+            2 => (face.X - 1, face.Y),
+            3 => (face.X, face.Y - 1),
+            _ => throw new PuzzleException("Invalid direction.")
+        };
+    }
 
-            case 'R':
-                position.X += FaceSize - 1;
-                position.Y += reverse ? FaceSize - 1 - delta : delta;
-                break;
+    private static Orientation Fold(Orientation o, int direction)
+    {
+        return direction switch
+        {
+            0 => new Orientation(-o.Normal, o.Down, o.Right),
+            1 => new Orientation(o.Right, -o.Normal, o.Down),
+            2 => new Orientation(o.Normal, o.Down, -o.Right),
+            3 => new Orientation(o.Right, o.Normal, -o.Down),
+            _ => throw new PuzzleException("Invalid direction.")
+        };
+    }
 
-            case 'D':
-                position.X += reverse ? FaceSize - 1 - delta : delta;
-                position.Y += FaceSize - 1;
-                break;
+    private static Vector3 GetVector(Orientation o, int direction)
+    {
+        return direction switch
+        {
+            0 => o.Right,
+            1 => o.Down,
+            2 => -o.Right,
+            3 => -o.Down,
+            _ => throw new PuzzleException("Invalid direction.")
+        };
+    }
 
-            case 'L':
-                position.Y += reverse ? FaceSize - 1 - delta : delta;
-                break;
-        }
+    private static (int X, int Y) EdgePosition((int X, int Y) face, int edge, int offset, int size)
+    {
+        var x = face.X * size;
 
-        return position;
+        var y = face.Y * size;
+
+        return edge switch
+        {
+            0 => (x + size - 1, y + offset),
+            1 => (x + offset, y + size - 1),
+            2 => (x, y + offset),
+            3 => (x + offset, y),
+            _ => throw new PuzzleException("Invalid edge.")
+        };
     }
 
     private Point MoveOneStep(Point point, int xD, int yD)
