@@ -365,7 +365,7 @@ Tests performed on a 2023 MacBook Pro.
  2021 20.2: 2,178μs       
  2021 21.1: 12μs          Quantum dice
  2021 21.2: 16,105μs      
- 2021 22.1: 1,899μs       Reactor reboot
+ 2021 22.1: 1,877μs       Reactor reboot
  2021 22.2: 23,586μs      
  2021 23.1: 43,107μs      Hotel amphipod
  2021 23.2: 23,063μs      
@@ -373,7 +373,7 @@ Tests performed on a 2023 MacBook Pro.
  2021 24.2: 1μs           
  2021 25.1: 24,301μs      Landing among the cucumbers
             -------------
-            303.171ms    
+            303.149ms    
 
  2022  1.1: 20μs          Calorie counting
  2022  1.2: 29μs          
@@ -550,17 +550,17 @@ Tests performed on a 2023 MacBook Pro.
  2025  9.1: 152μs         Movie theater
  2025  9.2: 7,073μs       
  2025 10.1: 1,485μs       Factory
- 2025 10.2: 18,932μs      
+ 2025 10.2: 18,655μs      
  2025 11.1: 139μs         Reactor
  2025 11.2: 520μs         
  2025 12.1: 276μs         Christmas tree farm
             -------------
-            50.337ms     
+            50.060ms     
 
- 2026  1.1: 52μs          Dusty Shed
- 2026  1.2: 47μs          
+ 2026  1.1: 16μs          Dusty Shed
+ 2026  1.2: 24μs          
             -------------
-            0.099ms      
+            0.040ms      
 
  516 puzzles solved in 3.277s, stars awarded: 526.
 ```
