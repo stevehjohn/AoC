@@ -11,24 +11,17 @@ public class Part1 : Base
 
         var counts = new Dictionary<int, int>();
 
-        var maxCount = 0;
-
-        var maxId = 0;
-
-        foreach (var id in _data)
+        foreach (var id in Data)
         {
             counts.TryGetValue(id, out var count);
 
-            counts[id] = ++count;
-
-            if (count > maxCount)
-            {
-                maxCount = count;
-
-                maxId = id;
-            }
+            counts[id] = count + 1;
         }
 
-        return maxCount.ToString();
+        var entries = counts.ToArray();
+
+        Array.Sort(entries, (a, b) => b.Value.CompareTo(a.Value));
+
+        return ((long) entries[0].Key * entries[1].Key * entries[2].Key).ToString();
     }
 }

@@ -6,11 +6,11 @@ public abstract class Base : Solution
 {
     public override string Description => "Dusty Shed";
 
-    protected int[] _data;
+    protected int[] Data;
     
     protected void ParseInput()
     {
-        _data = new int[Input.Length];
+        Data = new int[Input.Length];
 
         var i = 0;
 
@@ -21,12 +21,12 @@ public abstract class Base : Solution
                 continue;
             }
 
-            _data[i++] = int.Parse(line);
+            Data[i++] = int.Parse(line);
         }
 
-        if (i != _data.Length)
+        if (i != Data.Length)
         {
-            Array.Resize(ref _data, i);
+            Array.Resize(ref Data, i);
         }
     }
 }
