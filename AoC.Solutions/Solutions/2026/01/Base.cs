@@ -9,16 +9,6 @@ public abstract class Base : Solution
 
     private int[] _data;
 
-    protected void ParseInput()
-    {
-        _data = new int[Input.Length];
-
-        for (var i = 0; i < Input.Length; i++)
-        {
-            _data[i] = int.FastParse(Input[i]);
-        }
-    }
-
     protected string Solve(bool mostCommon)
     {
         ParseInput();
@@ -41,5 +31,15 @@ public abstract class Base : Solution
             : a.Value.CompareTo(b.Value));
 
         return ((long) entries[0].Key * entries[1].Key * entries[2].Key).ToString();
+    }
+
+    private void ParseInput()
+    {
+        _data = new int[Input.Length];
+
+        for (var i = 0; i < Input.Length; i++)
+        {
+            _data[i] = int.FastParse(Input[i]);
+        }
     }
 }
