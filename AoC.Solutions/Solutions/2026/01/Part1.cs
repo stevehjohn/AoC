@@ -29,6 +29,6 @@ public class Part1 : Base
             }
         }
 
-        return maxId.ToString();
+        return maxCount.ToString();
     }
 }
