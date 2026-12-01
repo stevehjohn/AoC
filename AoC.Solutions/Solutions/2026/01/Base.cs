@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
 
@@ -14,35 +13,44 @@ public abstract class Base : Solution
     {
         ParseInput();
 
-        var counts = new Dictionary<int, int>();
+        Span<int> counts = stackalloc int[1000];
+
+        counts.Clear();
 
         foreach (var id in _data)
         {
-            CollectionsMarshal.GetValueRefOrAddDefault(counts, id, out _)++;
+            counts[id]++;
         }
-        
+
         var first = (Id: 0, Score: int.MinValue);
-
+        
         var second = first;
-
+        
         var third = first;
 
-        foreach (var (id, count) in counts)
+        for (var id = 100; id < counts.Length; id++)
         {
+            var count = counts[id];
+
+            if (count == 0)
+            {
+                continue;
+            }
+
             var score = mostCommon ? count : -count;
 
             if (score > first.Score)
             {
                 third = second;
-
+                
                 second = first;
-
+                
                 first = (id, score);
             }
             else if (score > second.Score)
             {
                 third = second;
-
+                
                 second = (id, score);
             }
             else if (score > third.Score)
@@ -51,7 +59,7 @@ public abstract class Base : Solution
             }
         }
 
-        return ((long) first.Id * second.Id * third.Id).ToString();
+        return (first.Id * second.Id * third.Id).ToString();
     }
 
     private void ParseInput()
