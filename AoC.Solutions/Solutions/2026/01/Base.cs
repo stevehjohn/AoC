@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2026._01;
@@ -6,27 +7,15 @@ public abstract class Base : Solution
 {
     public override string Description => "Dusty Shed";
 
-    protected int[] Data;
+    private int[] _data;
 
     protected void ParseInput()
     {
-        Data = new int[Input.Length];
+        _data = new int[Input.Length];
 
-        var i = 0;
-
-        foreach (var line in Input)
+        for (var i = 0; i < Input.Length; i++)
         {
-            if (string.IsNullOrWhiteSpace(line))
-            {
-                continue;
-            }
-
-            Data[i++] = int.Parse(line);
-        }
-
-        if (i != Data.Length)
-        {
-            Array.Resize(ref Data, i);
+            _data[i] = int.FastParse(Input[i]);
         }
     }
 
@@ -36,7 +25,7 @@ public abstract class Base : Solution
 
         var counts = new Dictionary<int, int>();
 
-        foreach (var id in Data)
+        foreach (var id in _data)
         {
             counts.TryGetValue(id, out var count);
 

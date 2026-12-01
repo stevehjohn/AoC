@@ -546,7 +546,7 @@ Tests performed on a 2023 MacBook Pro.
  2025  7.1: 5μs           Laboratories
  2025  7.2: 274μs         
  2025  8.1: 15,741μs      Playground
- 2025  8.2: 1,795μs       
+ 2025  8.2: 1,790μs       
  2025  9.1: 152μs         Movie theater
  2025  9.2: 7,073μs       
  2025 10.1: 1,485μs       Factory
@@ -555,7 +555,12 @@ Tests performed on a 2023 MacBook Pro.
  2025 11.2: 520μs         
  2025 12.1: 276μs         Christmas tree farm
             -------------
-            50.467ms     
+            50.462ms     
 
- 514 puzzles solved in 3.282s, stars awarded: 524.
+ 2026  1.1: 78μs          Dusty Shed
+ 2026  1.2: 74μs          
+            -------------
+            0.152ms      
+
+ 516 puzzles solved in 3.282s, stars awarded: 526.
 ```
