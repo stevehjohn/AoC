@@ -306,7 +306,7 @@ Tests performed on a 2023 MacBook Pro.
  2020 17.2: 850μs         
  2020 18.1: 408μs         Operator precedence
  2020 18.2: 444μs         
- 2020 19.1: 1,660μs       Message pattern matching
+ 2020 19.1: 1,650μs       Message pattern matching
  2020 19.2: 6,641μs       
  2020 20.1: 6,358μs       Satellite jigsaw
  2020 20.2: 677μs         
@@ -320,7 +320,7 @@ Tests performed on a 2023 MacBook Pro.
  2020 24.2: 32,868μs      
  2020 25.1: 151μs         Door cryptography
             -------------
-            378.036ms    
+            378.026ms    
 
  2021  1.1: 47μs          Depth scan
  2021  1.2: 138μs         
@@ -422,10 +422,10 @@ Tests performed on a 2023 MacBook Pro.
  2022 23.1: 8,070μs       Unstable diffusion
  2022 23.2: 42,016μs      
  2022 24.1: 844μs         Blizzard basin
- 2022 24.2: 224μs         
+ 2022 24.2: 219μs         
  2022 25.1: 9μs           Full of hot air
             -------------
-            151.847ms    
+            151.842ms    
 
  2023  1.1: 115μs         Trebuchet
  2023  1.2: 320μs         
@@ -439,7 +439,7 @@ Tests performed on a 2023 MacBook Pro.
  2023  5.2: 120μs         
  2023  6.1: 2μs           Wait for it
  2023  6.2: 32μs          
- 2023  7.1: 493μs         Camel cards
+ 2023  7.1: 488μs         Camel cards
  2023  7.2: 558μs         
  2023  8.1: 424μs         Haunted wasteland
  2023  8.2: 747μs         
@@ -477,7 +477,7 @@ Tests performed on a 2023 MacBook Pro.
  2023 24.2: 5,110μs       
  2023 25.1: 489μs         Snowverload
             -------------
-            198.880ms    
+            198.875ms    
 
  2024  1.1: 112μs         Historian hysteria
  2024  1.2: 79μs          
@@ -496,7 +496,7 @@ Tests performed on a 2023 MacBook Pro.
  2024  8.1: 90μs          Resonant collinearity
  2024  8.2: 121μs         
  2024  9.1: 287μs         Disk fragmenter
- 2024  9.2: 671μs         
+ 2024  9.2: 656μs         
  2024 10.1: 286μs         Hoof it
  2024 10.2: 469μs         
  2024 11.1: 411μs         Plutonian pebbles
@@ -529,7 +529,7 @@ Tests performed on a 2023 MacBook Pro.
  2024 24.2: 225μs         
  2024 25.1: 111μs         Code chronicle
             -------------
-            162.943ms    
+            162.928ms    
 
  2025  1.1: 98μs          Secret Entrance
  2025  1.2: 78μs          

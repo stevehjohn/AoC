@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
 
@@ -17,11 +18,9 @@ public abstract class Base : Solution
 
         foreach (var id in _data)
         {
-            counts.TryGetValue(id, out var count);
-
-            counts[id] = count + 1;
+            CollectionsMarshal.GetValueRefOrAddDefault(counts, id, out _)++;
         }
-
+        
         var first = (Id: 0, Score: int.MinValue);
 
         var second = first;
