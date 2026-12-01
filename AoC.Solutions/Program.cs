@@ -94,11 +94,6 @@ public static class Program
                 }
             }
 
-            if (Activator.CreateInstance(solution) is not Solution instance)
-            {
-                continue;
-            }
-
             if (previousYear == null)
             {
                 previousYear = year;
@@ -114,6 +109,11 @@ public static class Program
                 yearMs = 0;
 
                 GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, true, true);
+            }
+            
+            if (Activator.CreateInstance(solution) is not Solution instance)
+            {
+                continue;
             }
 
             var runTwice = arguments.Length != 1 || arguments[0].Length < 5;
