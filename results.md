@@ -175,7 +175,7 @@ Tests performed on a 2023 MacBook Pro.
  2018  4.1: 673μs         Sleepy guards
  2018  4.2: 1,113μs       
  2018  5.1: 134μs         Polymer reactions
- 2018  5.2: 3,625μs       
+ 2018  5.2: 3,520μs       
  2018  6.1: 8,045μs       Safe coordinates
  2018  6.2: 5,368μs       
  2018  7.1: 48μs          Ikea sleigh
@@ -216,7 +216,7 @@ Tests performed on a 2023 MacBook Pro.
  2018 24.2: 9,824μs       
  2018 25.1: 24,412μs      4D chocolate teleportation
             -------------
-            433.325ms    
+            433.220ms    
 
  2019  1.1: 1μs           Calculate launch fuel
  2019  1.2: 4μs           
@@ -482,7 +482,7 @@ Tests performed on a 2023 MacBook Pro.
  2024  1.1: 112μs         Historian hysteria
  2024  1.2: 79μs          
  2024  2.1: 144μs         Red-nosed reports
- 2024  2.2: 287μs         
+ 2024  2.2: 286μs         
  2024  3.1: 252μs         Mull it over
  2024  3.2: 221μs         
  2024  4.1: 256μs         Ceres search
@@ -529,7 +529,7 @@ Tests performed on a 2023 MacBook Pro.
  2024 24.2: 225μs         
  2024 25.1: 111μs         Code chronicle
             -------------
-            162.944ms    
+            162.943ms    
 
  2025  1.1: 98μs          Secret Entrance
  2025  1.2: 78μs          
@@ -550,17 +550,17 @@ Tests performed on a 2023 MacBook Pro.
  2025  9.1: 152μs         Movie theater
  2025  9.2: 7,073μs       
  2025 10.1: 1,485μs       Factory
- 2025 10.2: 19,057μs      
+ 2025 10.2: 18,932μs      
  2025 11.1: 139μs         Reactor
  2025 11.2: 520μs         
  2025 12.1: 276μs         Christmas tree farm
             -------------
-            50.462ms     
+            50.337ms     
 
- 2026  1.1: 70μs          Dusty Shed
- 2026  1.2: 55μs          
+ 2026  1.1: 52μs          Dusty Shed
+ 2026  1.2: 47μs          
             -------------
-            0.125ms      
+            0.099ms      
 
  516 puzzles solved in 3.277s, stars awarded: 526.
 ```

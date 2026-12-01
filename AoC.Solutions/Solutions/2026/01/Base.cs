@@ -22,15 +22,37 @@ public abstract class Base : Solution
             counts[id] = count + 1;
         }
 
-        var entries = new KeyValuePair<int, int>[counts.Count];
+        var first = (Id: 0, Score: int.MinValue);
 
-        ((ICollection<KeyValuePair<int, int>>) counts).CopyTo(entries, 0);
+        var second = first;
 
-        Array.Sort(entries, (a, b) => mostCommon
-            ? b.Value.CompareTo(a.Value)
-            : a.Value.CompareTo(b.Value));
+        var third = first;
 
-        return ((long) entries[0].Key * entries[1].Key * entries[2].Key).ToString();
+        foreach (var (id, count) in counts)
+        {
+            var score = mostCommon ? count : -count;
+
+            if (score > first.Score)
+            {
+                third = second;
+
+                second = first;
+
+                first = (id, score);
+            }
+            else if (score > second.Score)
+            {
+                third = second;
+
+                second = (id, score);
+            }
+            else if (score > third.Score)
+            {
+                third = (id, score);
+            }
+        }
+
+        return ((long) first.Id * second.Id * third.Id).ToString();
     }
 
     private void ParseInput()
