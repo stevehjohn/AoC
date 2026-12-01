@@ -89,7 +89,7 @@ Tests performed on a 2023 MacBook Pro.
  2016 13.1: 48μs          Cubicle maze
  2016 13.2: 46μs          
  2016 14.1: 10,371μs      One time pad
- 2016 14.2: 284,177μs     
+ 2016 14.2: 279,075μs     
  2016 15.1: 378μs         Disc timing
  2016 15.2: 2,862μs       
  2016 16.1: 2μs           Dragon checksum
@@ -112,7 +112,7 @@ Tests performed on a 2023 MacBook Pro.
  2016 24.2: 18,745μs      
  2016 25.1: 6,071μs       Clock signal
             -------------
-            715.891ms    
+            710.789ms    
 
  2017  1.1: 8μs           Captcha
  2017  1.2: 10μs          
@@ -557,10 +557,10 @@ Tests performed on a 2023 MacBook Pro.
             -------------
             50.462ms     
 
- 2026  1.1: 78μs          Dusty Shed
- 2026  1.2: 74μs          
+ 2026  1.1: 70μs          Dusty Shed
+ 2026  1.2: 55μs          
             -------------
-            0.152ms      
+            0.125ms      
 
- 516 puzzles solved in 3.282s, stars awarded: 526.
+ 516 puzzles solved in 3.277s, stars awarded: 526.
 ```
