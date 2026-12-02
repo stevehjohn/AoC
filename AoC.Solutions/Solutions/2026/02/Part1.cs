@@ -5,8 +5,6 @@ namespace AoC.Solutions.Solutions._2026._02;
 [UsedImplicitly]
 public class Part1 : Base
 {
-    private const string Waypoints = "roygbv";
-
     public override string GetAnswer()
     {
         var position = 0;
