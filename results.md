@@ -26,7 +26,7 @@ Tests performed on a 2023 MacBook Pro.
  2015  7.2: 93μs          
  2015  8.1: 26μs          Matchsticks
  2015  8.2: 30μs          
- 2015  9.1: 971μs         All in a single night
+ 2015  9.1: 956μs         All in a single night
  2015  9.2: 37μs          
  2015 10.1: 2,982μs       Elves look, elves say
  2015 10.2: 40,100μs      
@@ -60,7 +60,7 @@ Tests performed on a 2023 MacBook Pro.
  2015 24.2: 18μs          
  2015 25.1: 5μs           Let it snow
             -------------
-            355.584ms    
+            355.569ms    
 
  2016  1.1: 6μs           Manhattan distance
  2016  1.2: 15μs          
@@ -557,10 +557,12 @@ Tests performed on a 2023 MacBook Pro.
             -------------
             50.060ms     
 
- 2026  1.1: 16μs          Dusty Shed
- 2026  1.2: 24μs          
+ 2026  1.1: 15μs          Dusty Shed
+ 2026  1.2: 14μs          
+ 2026  2.1: 10μs          Fulminating Farmland
+ 2026  2.2: 5μs           
             -------------
-            0.040ms      
+            0.044ms      
 
- 516 puzzles solved in 3.277s, stars awarded: 526.
+ 518 puzzles solved in 3.277s, stars awarded: 528.
 ```

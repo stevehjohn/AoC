@@ -165,7 +165,7 @@ public static class Program
 
                 nextAnswer = ParseAnswer(instance, nextAnswer);
 
-                valid &= CheckAnswer(solution, nextAnswer, answers, runTwice ? 2 : 1);
+                valid &= CheckAnswer(solution, nextAnswer, answers, runTwice ? 2 : 1, true);
 
                 if (nextTime < microseconds)
                 {
@@ -378,7 +378,7 @@ public static class Program
         }
     }
 
-    private static bool CheckAnswer(Type solution, string answer, string[] answers, int run)
+    private static bool CheckAnswer(Type solution, string answer, string[] answers, int run, bool suppressMessages = false)
     {
         if (answer.Equals("Unknown", StringComparison.OrdinalIgnoreCase))
         {
@@ -388,7 +388,10 @@ public static class Program
 
                 Console.ForegroundColor = ConsoleColor.Blue;
 
-                Console.WriteLine(" This seems to be an in progress puzzle.");
+                if (! suppressMessages)
+                {
+                    Console.WriteLine(" This seems to be an in progress puzzle.");
+                }
 
                 Console.ForegroundColor = temp;
             }
@@ -406,7 +409,10 @@ public static class Program
 
             Console.ForegroundColor = ConsoleColor.DarkYellow;
 
-            Console.WriteLine($" Please add the correct answer for {key} to AllAnswers.clear.");
+            if (! suppressMessages)
+            {
+                Console.WriteLine($" Please add the correct answer for {key} to AllAnswers.clear.");
+            }
 
             Console.ForegroundColor = temp;
 
@@ -421,14 +427,17 @@ public static class Program
 
             Console.ForegroundColor = ConsoleColor.Magenta;
 
-            Console.Write($" Incorrect answer for {key} (run {run}). Expected {split[1]}, actual {answer}");
-
-            if (long.TryParse(split[1], out var l) && long.TryParse(answer, out var r))
+            if (! suppressMessages)
             {
-                Console.Write($", difference: {l - r}");
-            }
+                Console.Write($" Incorrect answer for {key} (run {run}). Expected {split[1]}, actual {answer}");
 
-            Console.WriteLine(".");
+                if (long.TryParse(split[1], out var l) && long.TryParse(answer, out var r))
+                {
+                    Console.Write($", difference: {l - r}");
+                }
+
+                Console.WriteLine(".");
+            }
 
             Console.ForegroundColor = temp;
 
