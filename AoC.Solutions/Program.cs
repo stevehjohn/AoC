@@ -165,7 +165,7 @@ public static class Program
 
                 nextAnswer = ParseAnswer(instance, nextAnswer);
 
-                valid &= CheckAnswer(solution, nextAnswer, answers, runTwice ? 2 : 1, true);
+                valid &= CheckAnswer(solution, nextAnswer, answers, runTwice ? 2 : 1, ! valid);
 
                 if (nextTime < microseconds)
                 {
@@ -382,16 +382,13 @@ public static class Program
     {
         if (answer.Equals("Unknown", StringComparison.OrdinalIgnoreCase))
         {
-            if (run == 1)
+            if (! suppressMessages)
             {
                 var temp = Console.ForegroundColor;
 
                 Console.ForegroundColor = ConsoleColor.Blue;
 
-                if (! suppressMessages)
-                {
-                    Console.WriteLine(" This seems to be an in progress puzzle.");
-                }
+                Console.WriteLine(" This seems to be an in progress puzzle.");
 
                 Console.ForegroundColor = temp;
             }
