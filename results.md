@@ -561,8 +561,10 @@ Tests performed on a 2023 MacBook Pro.
  2026  1.2: 14μs          
  2026  2.1: 10μs          Fulminating Farmland
  2026  2.2: 5μs           
+ 2026  3.1: 121μs         
+ 2026  3.2: 3,177μs       
             -------------
-            0.044ms      
+            3.342ms      
 
- 518 puzzles solved in 3.277s, stars awarded: 528.
+ 520 puzzles solved in 3.280s, stars awarded: 530.
 ```
