@@ -563,8 +563,10 @@ Tests performed on a 2023 MacBook Pro.
  2026  2.2: 5μs           
  2026  3.1: 121μs         
  2026  3.2: 3,177μs       
+ 2026  4.1: 225μs         Perilous Pier
+ 2026  4.2: 24,790μs      
             -------------
-            3.342ms      
+            28.357ms     
 
- 520 puzzles solved in 3.280s, stars awarded: 530.
+ 522 puzzles solved in 3.305s, stars awarded: 532.
 ```
