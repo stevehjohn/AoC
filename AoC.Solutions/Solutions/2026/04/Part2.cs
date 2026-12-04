@@ -58,8 +58,7 @@ public class Part2 : Base
 
         for (var i = 0; i < size; i++)
         {
-            a[i] = 2 * (Complex.Conjugate(a[i]) * c[i]).Real - 2 * b[i].Magnitude * b[i].Magnitude;
-        }
+            a[i] = 2 * (Complex.Conjugate(a[i]) * c[i]).Real - 2 * (b[i].Real * b[i].Real + b[i].Imaginary * b[i].Imaginary);        }
 
         Fourier.Inverse(a, options);
 
