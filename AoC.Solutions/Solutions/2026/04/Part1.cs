@@ -33,6 +33,7 @@ public class Part1 : Base
                 if (slot != '\0' && slot != c)
                 {
                     valid = false;
+                    
                     break;
                 }
 
