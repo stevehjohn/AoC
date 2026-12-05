@@ -17,7 +17,7 @@ Tests performed on a 2023 MacBook Pro.
  2015  3.1: 1,203μs       Perfectly spherical houses in a vacuum
  2015  3.2: 1,086μs       
  2015  4.1: 6,890μs       Crypto stocking stuffer
- 2015  4.2: 166,545μs     
+ 2015  4.2: 163,410μs     
  2015  5.1: 136μs         Naughty or nice
  2015  5.2: 806μs         
  2015  6.1: 23,877μs      Bournville estate lights
@@ -60,7 +60,7 @@ Tests performed on a 2023 MacBook Pro.
  2015 24.2: 18μs          
  2015 25.1: 5μs           Let it snow
             -------------
-            355.569ms    
+            352.434ms    
 
  2016  1.1: 6μs           Manhattan distance
  2016  1.2: 15μs          
@@ -563,10 +563,12 @@ Tests performed on a 2023 MacBook Pro.
  2026  2.2: 5μs           
  2026  3.1: 121μs         
  2026  3.2: 3,130μs       
- 2026  4.1: 220μs         Perilous Pier
- 2026  4.2: 24,790μs      
+ 2026  4.1: 210μs         Perilous Pier
+ 2026  4.2: 23,728μs      
+ 2026  5.2: 1,269μs       
+ 2026  5.1: 17μs          Rhythmic Factory
             -------------
-            28.305ms     
+            28.519ms     
 
- 522 puzzles solved in 3.305s, stars awarded: 532.
+ 524 puzzles solved in 3.302s, stars awarded: 534.
 ```
