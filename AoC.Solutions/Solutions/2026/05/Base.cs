@@ -63,8 +63,7 @@ public abstract class Base : Solution
         {
             var parts = button.Split("->");
 
-            return n => long.Parse(
-                n.ToString().Replace(parts[0], parts[1]));
+            return n => long.Parse(n.ToString().Replace(parts[0], parts[1]));
         }
 
         switch (button[0])
@@ -98,6 +97,7 @@ public abstract class Base : Solution
     private static long ConvertOctal(long value)
     {
         long result = 0;
+        
         long scale = 1;
 
         while (value > 0)
