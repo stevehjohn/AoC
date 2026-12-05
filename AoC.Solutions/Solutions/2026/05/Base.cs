@@ -53,7 +53,7 @@ public abstract class Base : Solution
         switch (button)
         {
             case "oct":
-                return n => ConvertOctal(n);
+                return ConvertOctal;
 
             case "bksp":
                 return n => n / 10;
@@ -67,18 +67,20 @@ public abstract class Base : Solution
                 n.ToString().Replace(parts[0], parts[1]));
         }
 
-        if (button[0] == '*')
+        switch (button[0])
         {
-            var multiplier = long.Parse(button[1..]);
+            case '*':
+            {
+                var multiplier = long.Parse(button[1..]);
 
-            return n => n * multiplier;
-        }
+                return n => n * multiplier;
+            }
+            case '/':
+            {
+                var divisor = long.Parse(button[1..]);
 
-        if (button[0] == '/')
-        {
-            var divisor = long.Parse(button[1..]);
-
-            return n => n / divisor;
+                return n => n / divisor;
+            }
         }
 
         var number = long.Parse(button);
