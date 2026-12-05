@@ -561,14 +561,14 @@ Tests performed on a 2023 MacBook Pro.
  2026  1.2: 14μs          
  2026  2.1: 10μs          Fulminating Farmland
  2026  2.2: 5μs           
- 2026  3.1: 121μs         
+ 2026  3.1: 120μs         Foggy Forest
  2026  3.2: 3,130μs       
  2026  4.1: 210μs         Perilous Pier
- 2026  4.2: 23,728μs      
- 2026  5.2: 1,269μs       
- 2026  5.1: 17μs          Rhythmic Factory
+ 2026  4.2: 23,075μs      
+ 2026  5.1: 14μs          Rhythmic Factory
+ 2026  5.2: 1,268μs       
             -------------
-            28.519ms     
+            27.861ms     
 
- 524 puzzles solved in 3.302s, stars awarded: 534.
+ 524 puzzles solved in 3.301s, stars awarded: 534.
 ```
