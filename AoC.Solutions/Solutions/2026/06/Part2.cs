@@ -17,18 +17,18 @@ public class Part2 : Base
             .ToArray();
 
         var fromA = GetDistances(corners[0]);
-
+        
         var b = corners.First(c => fromA[c] == size - 1);
-
+        
         var fromB = GetDistances(b);
 
-        var p1 = Position(1);
+        var p1 = Position(1, fromA, fromB, size);
         
-        var p2 = Position(2);
+        var p2 = Relative(Position(2, fromA, fromB, size), p1);
         
-        var p3 = Position(3);
+        var p3 = Relative(Position(3, fromA, fromB, size), p1);
         
-        var target = Position(2026);
+        var target = Relative(Position(2026, fromA, fromB, size), p1);
 
         for (var swap = 0; swap < 2; swap++)
         {
@@ -36,47 +36,38 @@ public class Part2 : Base
             {
                 for (var sy = -1; sy <= 1; sy += 2)
                 {
-                    var a = Transform(p1);
-
-                    var dx = 47 - a.X;
-                    
-                    var dy = 30 - a.Y;
-
-                    if (Absolute(p2) == (29, 59) && Absolute(p3) == (56, 35))
+                    if (Transform(p2, swap, sx, sy) != (-18, 29) || Transform(p3, swap, sx, sy) != (9, 5))
                     {
-                        var result = Absolute(target);
-
-                        return $"{result.X},{result.Y}";
+                        continue;
                     }
 
-                    continue;
+                    var (x, y) = Transform(target, swap, sx, sy);
 
-                    (int X, int Y) Absolute((int X, int Y) p)
-                    {
-                        var t = Transform(p);
-
-                        return (t.X + dx, t.Y + dy);
-                    }
-
-                    (int X, int Y) Transform((int X, int Y) p)
-                    {
-                        return swap == 0
-                            ? (p.X * sx, p.Y * sy)
-                            : (p.Y * sx, p.X * sy);
-                    }
+                    return $"{47 + x},{30 + y}";
                 }
             }
         }
 
         return "Unknown";
+    }
 
-        (int X, int Y) Position(int id)
-        {
-            var x = (fromA[id] - fromB[id] + size - 1) / 2;
-            var y = fromA[id] - x;
+    private static (int X, int Y) Position(int id, Dictionary<int, int> fromA, Dictionary<int, int> fromB, int size)
+    {
+        var x = (fromA[id] - fromB[id] + size - 1) / 2;
 
-            return (x, y);
-        }
+        return (x, fromA[id] - x);
+    }
+
+    private static (int X, int Y) Relative((int X, int Y) p, (int X, int Y) origin)
+    {
+        return (p.X - origin.X, p.Y - origin.Y);
+    }
+
+    private static (int X, int Y) Transform((int X, int Y) p, int swap, int sx, int sy)
+    {
+        return swap == 0
+            ? (p.X * sx, p.Y * sy)
+            : (p.Y * sx, p.X * sy);
     }
 
     private Dictionary<int, int> GetDistances(int start)
