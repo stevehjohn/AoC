@@ -567,9 +567,10 @@ Tests performed on a 2023 MacBook Pro.
  2026  4.2: 23,075μs      
  2026  5.1: 13μs          Rhythmic Factory
  2026  5.2: 1,258μs       
- 2026  6.1: 1,450μs       Obscured Airfield
+ 2026  6.1: 1,393μs       Obscured Airfield
+ 2026  6.2: 868μs         
             -------------
-            29.300ms     
+            30.111ms     
 
- 525 puzzles solved in 3.303s, stars awarded: 535.
+ 526 puzzles solved in 3.304s, stars awarded: 536.
 ```
