@@ -566,10 +566,10 @@ Tests performed on a 2023 MacBook Pro.
  2026  4.1: 210μs         Perilous Pier
  2026  4.2: 23,075μs      
  2026  5.1: 13μs          Rhythmic Factory
- 2026  5.2: 1,268μs       
- 2026  6.1: 1,690μs       Obscured Airfield
+ 2026  5.2: 1,258μs       
+ 2026  6.1: 1,450μs       Obscured Airfield
             -------------
-            29.550ms     
+            29.300ms     
 
  525 puzzles solved in 3.303s, stars awarded: 535.
 ```
