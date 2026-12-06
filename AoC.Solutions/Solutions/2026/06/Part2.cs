@@ -22,14 +22,6 @@ public class Part2 : Base
 
         var fromB = GetDistances(b);
 
-        (int X, int Y) Position(int id)
-        {
-            var x = (fromA[id] - fromB[id] + size - 1) / 2;
-            var y = fromA[id] - x;
-
-            return (x, y);
-        }
-
         var p1 = Position(1);
         
         var p2 = Position(2);
@@ -44,17 +36,20 @@ public class Part2 : Base
             {
                 for (var sy = -1; sy <= 1; sy += 2)
                 {
-                    (int X, int Y) Transform((int X, int Y) p)
-                    {
-                        return swap == 0
-                            ? (p.X * sx, p.Y * sy)
-                            : (p.Y * sx, p.X * sy);
-                    }
-
                     var a = Transform(p1);
 
                     var dx = 47 - a.X;
+                    
                     var dy = 30 - a.Y;
+
+                    if (Absolute(p2) == (29, 59) && Absolute(p3) == (56, 35))
+                    {
+                        var result = Absolute(target);
+
+                        return $"{result.X},{result.Y}";
+                    }
+
+                    continue;
 
                     (int X, int Y) Absolute((int X, int Y) p)
                     {
@@ -63,17 +58,25 @@ public class Part2 : Base
                         return (t.X + dx, t.Y + dy);
                     }
 
-                    if (Absolute(p2) == (29, 59) && Absolute(p3) == (56, 35))
+                    (int X, int Y) Transform((int X, int Y) p)
                     {
-                        var result = Absolute(target);
-
-                        return $"{result.X},{result.Y}";
+                        return swap == 0
+                            ? (p.X * sx, p.Y * sy)
+                            : (p.Y * sx, p.X * sy);
                     }
                 }
             }
         }
 
         return "Unknown";
+
+        (int X, int Y) Position(int id)
+        {
+            var x = (fromA[id] - fromB[id] + size - 1) / 2;
+            var y = fromA[id] - x;
+
+            return (x, y);
+        }
     }
 
     private Dictionary<int, int> GetDistances(int start)
