@@ -97,7 +97,7 @@ Tests performed on a 2023 MacBook Pro.
  2016 17.1: 18μs          Two steps forward
  2016 17.2: 25,147μs      
  2016 18.1: 1μs           Like a rogue
- 2016 18.2: 1,390μs       
+ 2016 18.2: 1,386μs       
  2016 19.1: 1μs           The Josephus problem
  2016 19.2: 0μs           
  2016 20.1: 239μs         Firewall rules
@@ -112,7 +112,7 @@ Tests performed on a 2023 MacBook Pro.
  2016 24.2: 18,745μs      
  2016 25.1: 6,071μs       Clock signal
             -------------
-            710.789ms    
+            710.785ms    
 
  2017  1.1: 8μs           Captcha
  2017  1.2: 10μs          
@@ -142,7 +142,7 @@ Tests performed on a 2023 MacBook Pro.
  2017 13.2: 11,471μs      
  2017 14.1: 22,730μs      Defragger
  2017 14.2: 23,077μs      
- 2017 15.1: 6,214μs       Dueling generators
+ 2017 15.1: 6,134μs       Dueling generators
  2017 15.2: 26,643μs      
  2017 16.1: 501μs         Permutation promenade
  2017 16.2: 362μs         
@@ -164,7 +164,7 @@ Tests performed on a 2023 MacBook Pro.
  2017 24.2: 16,566μs      
  2017 25.1: 39,502μs      Turing tape
             -------------
-            310.009ms    
+            309.929ms    
 
  2018  1.1: 16μs          Tardis calibration
  2018  1.2: 3,236μs       
@@ -174,7 +174,7 @@ Tests performed on a 2023 MacBook Pro.
  2018  3.2: 4,994μs       
  2018  4.1: 673μs         Sleepy guards
  2018  4.2: 1,113μs       
- 2018  5.1: 134μs         Polymer reactions
+ 2018  5.1: 129μs         Polymer reactions
  2018  5.2: 3,520μs       
  2018  6.1: 8,045μs       Safe coordinates
  2018  6.2: 5,368μs       
@@ -216,7 +216,7 @@ Tests performed on a 2023 MacBook Pro.
  2018 24.2: 9,824μs       
  2018 25.1: 24,412μs      4D chocolate teleportation
             -------------
-            433.220ms    
+            433.215ms    
 
  2019  1.1: 1μs           Calculate launch fuel
  2019  1.2: 4μs           
@@ -278,7 +278,7 @@ Tests performed on a 2023 MacBook Pro.
  2020  3.2: 21μs          
  2020  4.1: 247μs         Passport validation
  2020  4.2: 597μs         
- 2020  5.1: 109μs         Boarding parse
+ 2020  5.1: 108μs         Boarding parse
  2020  5.2: 147μs         
  2020  6.1: 207μs         Customs questions
  2020  6.2: 908μs         
@@ -320,11 +320,11 @@ Tests performed on a 2023 MacBook Pro.
  2020 24.2: 32,868μs      
  2020 25.1: 151μs         Door cryptography
             -------------
-            378.026ms    
+            378.025ms    
 
  2021  1.1: 47μs          Depth scan
  2021  1.2: 138μs         
- 2021  2.1: 42μs          Navigate forward
+ 2021  2.1: 40μs          Navigate forward
  2021  2.2: 40μs          
  2021  3.1: 51μs          Power consumption
  2021  3.2: 37μs          
@@ -373,11 +373,11 @@ Tests performed on a 2023 MacBook Pro.
  2021 24.2: 1μs           
  2021 25.1: 24,301μs      Landing among the cucumbers
             -------------
-            303.148ms    
+            303.146ms    
 
  2022  1.1: 20μs          Calorie counting
  2022  1.2: 29μs          
- 2022  2.1: 37μs          Rock paper scissors
+ 2022  2.1: 36μs          Rock paper scissors
  2022  2.2: 30μs          
  2022  3.1: 71μs          Rucksack reorganization
  2022  3.2: 49μs          
@@ -425,12 +425,12 @@ Tests performed on a 2023 MacBook Pro.
  2022 24.2: 219μs         
  2022 25.1: 9μs           Full of hot air
             -------------
-            151.842ms    
+            151.841ms    
 
  2023  1.1: 115μs         Trebuchet
  2023  1.2: 320μs         
  2023  2.1: 55μs          Cube conundrum
- 2023  2.2: 77μs          
+ 2023  2.2: 76μs          
  2023  3.1: 51μs          Gear ratios
  2023  3.2: 169μs         
  2023  4.1: 160μs         Scratchcards
@@ -477,7 +477,7 @@ Tests performed on a 2023 MacBook Pro.
  2023 24.2: 5,110μs       
  2023 25.1: 489μs         Snowverload
             -------------
-            198.875ms    
+            198.874ms    
 
  2024  1.1: 112μs         Historian hysteria
  2024  1.2: 79μs          
@@ -527,9 +527,9 @@ Tests performed on a 2023 MacBook Pro.
  2024 23.2: 976μs         
  2024 24.1: 329μs         Crossed wires
  2024 24.2: 225μs         
- 2024 25.1: 111μs         Code chronicle
+ 2024 25.1: 110μs         Code chronicle
             -------------
-            162.928ms    
+            162.927ms    
 
  2025  1.1: 98μs          Secret Entrance
  2025  1.2: 78μs          
@@ -550,27 +550,27 @@ Tests performed on a 2023 MacBook Pro.
  2025  9.1: 152μs         Movie theater
  2025  9.2: 7,073μs       
  2025 10.1: 1,485μs       Factory
- 2025 10.2: 18,655μs      
+ 2025 10.2: 18,581μs      
  2025 11.1: 139μs         Reactor
  2025 11.2: 520μs         
  2025 12.1: 276μs         Christmas tree farm
             -------------
-            50.060ms     
+            49.986ms     
 
  2026  1.1: 15μs          Dusty Shed
  2026  1.2: 14μs          
  2026  2.1: 10μs          Fulminating Farmland
  2026  2.2: 5μs           
  2026  3.1: 120μs         Foggy Forest
- 2026  3.2: 3,050μs       
- 2026  4.1: 205μs         Perilous Pier
- 2026  4.2: 19,422μs      
- 2026  5.1: 13μs          Rhythmic Factory
+ 2026  3.2: 2,984μs       
+ 2026  4.1: 188μs         Perilous Pier
+ 2026  4.2: 19,308μs      
+ 2026  5.1: 12μs          Rhythmic Factory
  2026  5.2: 1,193μs       
  2026  6.1: 1,294μs       Obscured Airfield
  2026  6.2: 616μs         
             -------------
-            25.957ms     
+            25.759ms     
 
  526 puzzles solved in 3.299s, stars awarded: 536.
 ```
