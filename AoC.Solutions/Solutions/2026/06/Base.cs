@@ -7,19 +7,37 @@ public abstract class Base : Solution
 {
     public override string Description => "Obscured Airfield";
 
-    protected List<Light> Lights = [];
-    
+    protected Dictionary<int, Light> Lights;
+
     protected void ParseInput()
     {
+        Lights = [];
+
         foreach (var line in Input)
         {
             var parts = line.Split('-');
-
             var id = int.FastParse(parts[0]);
 
-            var connections = parts[1].Split(',').Select(int.FastParse).ToList();
-            
-            Lights.Add(new Light(id, connections));
+            foreach (var connection in parts[1].Split(','))
+            {
+                var other = int.FastParse(connection);
+
+                GetLight(id).Connections.Add(other);
+                
+                GetLight(other).Connections.Add(id);
+            }
         }
+    }
+
+    private Light GetLight(int id)
+    {
+        if (!Lights.TryGetValue(id, out var light))
+        {
+            light = new Light(id, []);
+            
+            Lights.Add(id, light);
+        }
+
+        return light;
     }
 }

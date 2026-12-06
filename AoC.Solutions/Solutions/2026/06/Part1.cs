@@ -8,7 +8,27 @@ public class Part1 : Base
     public override string GetAnswer()
     {
         ParseInput();
-        
-        return "Unknown";
+
+        while (Lights.Count > 1)
+        {
+            var perimeter = Lights.Values
+                .Where(l => l.Connections.Count < 4)
+                .ToArray();
+
+            foreach (var light in perimeter)
+            {
+                foreach (var connection in light.Connections)
+                {
+                    Lights[connection].Connections.Remove(light.Id);
+                }
+            }
+
+            foreach (var light in perimeter)
+            {
+                Lights.Remove(light.Id);
+            }
+        }
+
+        return Lights.Keys.Single().ToString();
     }
 }
