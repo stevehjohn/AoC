@@ -9,25 +9,66 @@ public class Part2 : Base
     {
         ParseInput();
 
-        var distances = GetDistances(2026);
+        var size = (int) Math.Sqrt(Lights.Count);
 
-        var d1 = distances[1];
+        var corners = Lights.Values
+            .Where(l => l.Connections.Count == 2)
+            .Select(l => l.Id)
+            .ToArray();
 
-        var d2 = distances[2];
+        var fromA = GetDistances(corners[0]);
 
-        var d3 = distances[3];
+        var b = corners.First(c => fromA[c] == size - 1);
 
-        for (var dx = -d1; dx <= d1; dx++)
+        var fromB = GetDistances(b);
+
+        (int X, int Y) Position(int id)
         {
-            var dy = d1 - Math.Abs(dx);
+            var x = (fromA[id] - fromB[id] + size - 1) / 2;
+            var y = fromA[id] - x;
 
-            var x = 47 + dx;
+            return (x, y);
+        }
 
-            foreach (var y in new[] { 30 + dy, 30 - dy })
+        var p1 = Position(1);
+        
+        var p2 = Position(2);
+        
+        var p3 = Position(3);
+        
+        var target = Position(2026);
+
+        for (var swap = 0; swap < 2; swap++)
+        {
+            for (var sx = -1; sx <= 1; sx += 2)
             {
-                if (Math.Abs(x - 29) + Math.Abs(y - 59) == d2 && Math.Abs(x - 56) + Math.Abs(y - 35) == d3)
+                for (var sy = -1; sy <= 1; sy += 2)
                 {
-                    return $"{x},{y}";
+                    (int X, int Y) Transform((int X, int Y) p)
+                    {
+                        return swap == 0
+                            ? (p.X * sx, p.Y * sy)
+                            : (p.Y * sx, p.X * sy);
+                    }
+
+                    var a = Transform(p1);
+
+                    var dx = 47 - a.X;
+                    var dy = 30 - a.Y;
+
+                    (int X, int Y) Absolute((int X, int Y) p)
+                    {
+                        var t = Transform(p);
+
+                        return (t.X + dx, t.Y + dy);
+                    }
+
+                    if (Absolute(p2) == (29, 59) && Absolute(p3) == (56, 35))
+                    {
+                        var result = Absolute(target);
+
+                        return $"{result.X},{result.Y}";
+                    }
                 }
             }
         }

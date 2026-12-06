@@ -16,6 +16,7 @@ public abstract class Base : Solution
         foreach (var line in Input)
         {
             var parts = line.Split('-');
+            
             var id = int.FastParse(parts[0]);
 
             foreach (var connection in parts[1].Split(','))
