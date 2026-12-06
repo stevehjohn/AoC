@@ -48,7 +48,7 @@ public static class Program
 
         if (! Path.Exists("./Solutions"))
         {
-            path = "./Aoc.Solutions/Solutions/";
+            path = "./AoC.Solutions/Solutions/";
 
             answers = CryptoFileProvider.LoadFile(path, "AllAnswers.clear");
 
@@ -56,7 +56,7 @@ public static class Program
             {
                 answers = ["2015.1.1: ????", "2015.1.2: ????", "2015.2.1: ????", "etc..."];
 
-                File.WriteAllLines("./Aoc.Solutions/Solutions/AllAnswers.clear", answers);
+                File.WriteAllLines("./AoC.Solutions/Solutions/AllAnswers.clear", answers);
             }
         }
         else
