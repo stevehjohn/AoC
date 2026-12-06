@@ -337,7 +337,7 @@ Tests performed on a 2023 MacBook Pro.
  2021  7.1: 58μs          Crab submarines
  2021  7.2: 48μs          
  2021  7.X: 17μs          Easter egg (2019 CPU used)
- 2021  8.1: 34μs          Old school displays
+ 2021  8.1: 33μs          Old school displays
  2021  8.2: 770μs         
  2021  9.1: 81μs          Lava level
  2021  9.2: 1,901μs       
@@ -373,7 +373,7 @@ Tests performed on a 2023 MacBook Pro.
  2021 24.2: 1μs           
  2021 25.1: 24,301μs      Landing among the cucumbers
             -------------
-            303.149ms    
+            303.148ms    
 
  2022  1.1: 20μs          Calorie counting
  2022  1.2: 29μs          
@@ -562,15 +562,15 @@ Tests performed on a 2023 MacBook Pro.
  2026  2.1: 10μs          Fulminating Farmland
  2026  2.2: 5μs           
  2026  3.1: 120μs         Foggy Forest
- 2026  3.2: 3,130μs       
- 2026  4.1: 210μs         Perilous Pier
- 2026  4.2: 23,075μs      
+ 2026  3.2: 3,050μs       
+ 2026  4.1: 205μs         Perilous Pier
+ 2026  4.2: 19,422μs      
  2026  5.1: 13μs          Rhythmic Factory
- 2026  5.2: 1,226μs       
- 2026  6.1: 1,393μs       Obscured Airfield
- 2026  6.2: 669μs         
+ 2026  5.2: 1,193μs       
+ 2026  6.1: 1,294μs       Obscured Airfield
+ 2026  6.2: 616μs         
             -------------
-            29.880ms     
+            25.957ms     
 
- 526 puzzles solved in 3.303s, stars awarded: 536.
+ 526 puzzles solved in 3.299s, stars awarded: 536.
 ```
