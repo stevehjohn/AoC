@@ -21,7 +21,7 @@ public static class InputProvider
         
         if (! Path.Exists("./Solutions"))
         {
-            path = $"./Aoc.Solutions/{string.Join(Path.DirectorySeparatorChar, pathParts)}{Path.DirectorySeparatorChar}";
+            path = $"./AoC.Solutions/{string.Join(Path.DirectorySeparatorChar, pathParts)}{Path.DirectorySeparatorChar}";
             
             if (! File.Exists($"{path}input.clear") && ! File.Exists($"{path}input.encrypted"))
             {
