@@ -99,7 +99,7 @@ Tests performed on a 2023 MacBook Pro.
  2016 18.1: 1μs           Like a rogue
  2016 18.2: 1,386μs       
  2016 19.1: 1μs           The Josephus problem
- 2016 19.2: 0μs           
+ 2016 19.2: 1μs           
  2016 20.1: 239μs         Firewall rules
  2016 20.2: 4,296μs       
  2016 21.1: 19μs          Scrambled letters and hash
@@ -112,13 +112,13 @@ Tests performed on a 2023 MacBook Pro.
  2016 24.2: 18,745μs      
  2016 25.1: 6,071μs       Clock signal
             -------------
-            710.785ms    
+            710.786ms    
 
  2017  1.1: 8μs           Captcha
  2017  1.2: 10μs          
  2017  2.1: 9μs           Spreadsheet checksum
  2017  2.2: 22μs          
- 2017  3.1: 2μs           Spiral memory
+ 2017  3.1: 1μs           Spiral memory
  2017  3.2: 18μs          
  2017  4.1: 126μs         Passphrase validation
  2017  4.2: 246μs         
@@ -164,7 +164,7 @@ Tests performed on a 2023 MacBook Pro.
  2017 24.2: 16,566μs      
  2017 25.1: 39,502μs      Turing tape
             -------------
-            309.931ms    
+            309.930ms    
 
  2018  1.1: 16μs          Tardis calibration
  2018  1.2: 3,236μs       

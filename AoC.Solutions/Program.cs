@@ -186,6 +186,8 @@ public static class Program
 
             var part = solution.Name[4];
 
+            microseconds = Math.Max(1, microseconds);
+            
             var summary = $" {year} {day,2}.{part}: {$"{microseconds:N0}μs",-12}  {description}";
 
             Console.WriteLine(summary);
@@ -195,7 +197,7 @@ public static class Program
                 Console.WriteLine($"            {answer}");
             }
 
-            if (valid && microseconds > 0)
+            if (valid)
             {
                 results.Add((year, day, part), (microseconds, summary));
 
