@@ -110,7 +110,7 @@ public static class Program
 
                 GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, true, true);
             }
-            
+
             if (Activator.CreateInstance(solution) is not Solution instance)
             {
                 continue;
@@ -298,7 +298,7 @@ public static class Program
 
                 var time = int.FastParse(line[12..].Split(' ', StringSplitOptions.TrimEntries)[0][..^2]);
 
-                if (result.Value.Microseconds < time)
+                if (Math.Round(result.Value.Microseconds) < time && line != result.Value.Summary)
                 {
                     file[index] = result.Value.Summary;
 
