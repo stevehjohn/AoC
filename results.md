@@ -118,7 +118,7 @@ Tests performed on a 2023 MacBook Pro.
  2017  1.2: 10μs          
  2017  2.1: 9μs           Spreadsheet checksum
  2017  2.2: 22μs          
- 2017  3.1: 0μs           Spiral memory
+ 2017  3.1: 2μs           Spiral memory
  2017  3.2: 18μs          
  2017  4.1: 126μs         Passphrase validation
  2017  4.2: 246μs         
@@ -164,7 +164,7 @@ Tests performed on a 2023 MacBook Pro.
  2017 24.2: 16,566μs      
  2017 25.1: 39,502μs      Turing tape
             -------------
-            309.929ms    
+            309.931ms    
 
  2018  1.1: 16μs          Tardis calibration
  2018  1.2: 3,236μs       

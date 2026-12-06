@@ -195,7 +195,7 @@ public static class Program
                 Console.WriteLine($"            {answer}");
             }
 
-            if (valid)
+            if (valid && microseconds > 0)
             {
                 results.Add((year, day, part), (microseconds, summary));
 
@@ -298,7 +298,7 @@ public static class Program
 
                 var time = int.FastParse(line[12..].Split(' ', StringSplitOptions.TrimEntries)[0][..^2]);
 
-                if (Math.Round(result.Value.Microseconds) < time && line != result.Value.Summary)
+                if ((time == 0 || result.Value.Microseconds < time) && line != result.Value.Summary)
                 {
                     file[index] = result.Value.Summary;
 
