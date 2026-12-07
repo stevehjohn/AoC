@@ -157,6 +157,7 @@ public class Part2 : Base
         for (var r = 0; r < rank; r++)
         {
             var col = pivots[r];
+            
             var factor = query[col];
 
             if (Math.Abs(factor) < epsilon)
