@@ -46,6 +46,7 @@ public class Part2 : Base
 
                 default:
                     (x, y) = Parse(parts[2]);
+                    
                     AddTerm(parts[4], -1);
                     
                     break;
