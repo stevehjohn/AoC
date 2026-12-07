@@ -46,9 +46,9 @@ public class Part1 : Base
 
             result = instructions[name] switch
             {
-                Absolute(var x, var y) => (x, y),
+                Absolute(var iX, var iY) => (iX, iY),
 
-                Relative(var x, var y, var from) => Add(Resolve(from), (x, y)),
+                Relative(var iX, var iY, var from) => Add(Resolve(from), (iX, iY)),
 
                 Between(var a, var b) => Midpoint(Resolve(a), Resolve(b)),
 
