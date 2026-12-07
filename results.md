@@ -569,8 +569,9 @@ Tests performed on a 2023 MacBook Pro.
  2026  5.2: 1,193μs       
  2026  6.1: 1,294μs       Obscured Airfield
  2026  6.2: 616μs         
+ 2026  7.1: 156μs         
             -------------
-            25.759ms     
+            25.915ms     
 
- 526 puzzles solved in 3.299s, stars awarded: 536.
+ 527 puzzles solved in 3.299s, stars awarded: 537.
 ```
