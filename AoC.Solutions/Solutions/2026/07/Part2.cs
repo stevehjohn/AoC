@@ -37,7 +37,9 @@ public class Part2 : Base
 
                 case "between":
                     AddTerm(parts[0], 1);
+                    
                     AddTerm(parts[3], -1);
+                    
                     AddTerm(parts[5], -1);
                     
                     break;
