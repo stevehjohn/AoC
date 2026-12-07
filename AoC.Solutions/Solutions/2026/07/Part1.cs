@@ -5,20 +5,12 @@ namespace AoC.Solutions.Solutions._2026._07;
 [UsedImplicitly]
 public class Part1 : Base
 {
-    private abstract record Instruction;
-
-    private record Absolute(long X, long Y) : Instruction;
-
-    private record Relative(long X, long Y, string From) : Instruction;
-
-    private record Between(string A, string B) : Instruction;
-
     public override string GetAnswer()
     {
         return Solve();
     }
 
-    protected string Solve(string end = "SHOVEL")
+    private string Solve(string end = "SHOVEL")
     {
         var instructions = new Dictionary<string, Instruction>();
 
