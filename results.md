@@ -561,7 +561,7 @@ Tests performed on a 2023 MacBook Pro.
  2026  1.2: 14μs          
  2026  2.1: 10μs          Fulminating Farmland
  2026  2.2: 5μs           
- 2026  3.1: 120μs         Foggy Forest
+ 2026  3.1: 119μs         Foggy Forest
  2026  3.2: 2,984μs       
  2026  4.1: 188μs         Perilous Pier
  2026  4.2: 19,308μs      
@@ -569,9 +569,10 @@ Tests performed on a 2023 MacBook Pro.
  2026  5.2: 1,193μs       
  2026  6.1: 1,294μs       Obscured Airfield
  2026  6.2: 616μs         
- 2026  7.1: 156μs         
+ 2026  7.1: 154μs         
+ 2026  7.2: 5,769μs       
             -------------
-            25.915ms     
+            31.681ms     
 
- 527 puzzles solved in 3.299s, stars awarded: 537.
+ 528 puzzles solved in 3.305s, stars awarded: 538.
 ```
