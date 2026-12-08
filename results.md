@@ -3,11 +3,11 @@ Timings for puzzle solutions below.
 Tests performed on a 2023 MacBook Pro.
 
 - Apple M3 Max SoC
-  - 16 Core CPU
-  - 40 Core GPU
-  - 16 Core Neural Engine
-- 64GB Unified Memory
-- 2TB SSD
+  - 16-core CPU
+  - 40-core GPU
+  - 16-core Neural Engine
+- 64 GB unified memory
+- 2 TB SSD
 
 ```
  2015  1.1: 90μs          Not quite Lisp
