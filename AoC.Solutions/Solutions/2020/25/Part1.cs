@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using AoC.Solutions.Extensions;
 using JetBrains.Annotations;
 
 namespace AoC.Solutions.Solutions._2020._25;
@@ -12,9 +13,9 @@ public class Part1 : Base
 
     public override string GetAnswer()
     {
-        var pk1 = long.Parse(Input[0]);
+        var pk1 = long.FastParse(Input[0]);
 
-        var pk2 = long.Parse(Input[1]);
+        var pk2 = long.FastParse(Input[1]);
 
         var loopSize = GetLoopSize(pk1);
 

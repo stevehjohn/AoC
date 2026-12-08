@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2026._08;
@@ -10,7 +11,7 @@ public abstract class Base : Solution
     {
         var seed = Input[0].Split(": ")[1];
 
-        var start = long.Parse(Input[1].Split(": ")[1]) - 1 + offset;
+        var start = long.FastParse(Input[1].Split(": ")[1]) - 1 + offset;
 
         var length = int.Parse(Input[2].Split(": ")[1]);
 

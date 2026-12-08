@@ -1,4 +1,5 @@
-﻿using AoC.Solutions.Infrastructure;
+﻿using AoC.Solutions.Extensions;
+using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2022._21;
 
@@ -32,7 +33,7 @@ public abstract class Base : Solution
 
             if (rightParts.Length == 1)
             {
-                value = long.Parse(rightParts[0]);
+                value = long.FastParse(rightParts[0]);
             }
             else
             {

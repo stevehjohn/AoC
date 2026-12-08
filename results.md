@@ -26,7 +26,7 @@ Tests performed on a 2023 MacBook Pro.
  2015  7.2: 93μs          
  2015  8.1: 26μs          Matchsticks
  2015  8.2: 30μs          
- 2015  9.1: 946μs         All in a single night
+ 2015  9.1: 912μs         All in a single night
  2015  9.2: 37μs          
  2015 10.1: 2,982μs       Elves look, elves say
  2015 10.2: 40,100μs      
@@ -60,7 +60,7 @@ Tests performed on a 2023 MacBook Pro.
  2015 24.2: 18μs          
  2015 25.1: 5μs           Let it snow
             -------------
-            352.424ms    
+            352.390ms    
 
  2016  1.1: 6μs           Manhattan distance
  2016  1.2: 15μs          
@@ -283,7 +283,7 @@ Tests performed on a 2023 MacBook Pro.
  2020  6.1: 207μs         Customs questions
  2020  6.2: 908μs         
  2020  7.1: 9,572μs       Recursive bag packing
- 2020  7.2: 802μs         
+ 2020  7.2: 801μs         
  2020  8.1: 8μs           Console assembly debugging
  2020  8.2: 2,467μs       
  2020  9.1: 517μs         Cypher cracking
@@ -320,7 +320,7 @@ Tests performed on a 2023 MacBook Pro.
  2020 24.2: 32,868μs      
  2020 25.1: 151μs         Door cryptography
             -------------
-            378.025ms    
+            378.024ms    
 
  2021  1.1: 47μs          Depth scan
  2021  1.2: 138μs         
@@ -463,7 +463,7 @@ Tests performed on a 2023 MacBook Pro.
  2023 17.2: 23,599μs      
  2023 18.1: 80μs          Lavaduct lagoon
  2023 18.2: 97μs          
- 2023 19.1: 196μs         Aplenty
+ 2023 19.1: 195μs         Aplenty
  2023 19.2: 435μs         
  2023 20.1: 8,050μs       Pulse propagation
  2023 20.2: 37,608μs      
@@ -477,7 +477,7 @@ Tests performed on a 2023 MacBook Pro.
  2023 24.2: 5,110μs       
  2023 25.1: 489μs         Snowverload
             -------------
-            198.873ms    
+            198.872ms    
 
  2024  1.1: 112μs         Historian hysteria
  2024  1.2: 79μs          
@@ -522,14 +522,14 @@ Tests performed on a 2023 MacBook Pro.
  2024 21.1: 634μs         Keypad conundrum
  2024 21.2: 3,638μs       
  2024 22.1: 165μs         Monkey market
- 2024 22.2: 16,724μs      
+ 2024 22.2: 16,305μs      
  2024 23.1: 233μs         LAN party
  2024 23.2: 976μs         
  2024 24.1: 329μs         Crossed wires
  2024 24.2: 225μs         
  2024 25.1: 110μs         Code chronicle
             -------------
-            162.927ms    
+            162.508ms    
 
  2025  1.1: 98μs          Secret Entrance
  2025  1.2: 78μs          
@@ -566,15 +566,15 @@ Tests performed on a 2023 MacBook Pro.
  2026  4.1: 188μs         Perilous Pier
  2026  4.2: 14,595μs      
  2026  5.1: 12μs          Rhythmic Factory
- 2026  5.2: 1,140μs       
+ 2026  5.2: 1,118μs       
  2026  6.1: 1,294μs       Obscured Airfield
  2026  6.2: 616μs         
  2026  7.1: 109μs         Lava Flows
  2026  7.2: 5,742μs       
- 2026  8.1: 3μs           Word Pass
- 2026  8.2: 3μs           
+ 2026  8.1: 2μs           Word Pass
+ 2026  8.2: 2μs           
             -------------
-            26.760ms     
+            26.736ms     
 
  530 puzzles solved in 3.300s, stars awarded: 540.
 ```

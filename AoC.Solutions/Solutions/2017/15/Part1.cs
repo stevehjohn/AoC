@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using AoC.Solutions.Extensions;
 using JetBrains.Annotations;
 
 namespace AoC.Solutions.Solutions._2017._15;
@@ -8,9 +9,9 @@ public class Part1 : Base
 {
     public override string GetAnswer()
     {
-        var seedA = long.Parse(Input[0].Split(' ')[^1]);
+        var seedA = long.FastParse(Input[0].Split(' ')[^1]);
 
-        var seedB = long.Parse(Input[1].Split(' ')[^1]);
+        var seedB = long.FastParse(Input[1].Split(' ')[^1]);
 
         const long modulus = int.MaxValue;
 

@@ -1,3 +1,5 @@
+using AoC.Solutions.Extensions;
+
 namespace AoC.Solutions.Solutions._2023._24;
 
 public class LongPoint
@@ -25,9 +27,9 @@ public class LongPoint
 
         var point = new LongPoint
         {
-            X = long.Parse(split[0]),
-            Y = long.Parse(split[1]),
-            Z = long.Parse(split[2])
+            X = long.FastParse(split[0]),
+            Y = long.FastParse(split[1]),
+            Z = long.FastParse(split[2])
         };
 
         return point;

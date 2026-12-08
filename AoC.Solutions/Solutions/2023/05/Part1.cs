@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using JetBrains.Annotations;
 
 namespace AoC.Solutions.Solutions._2023._05;
@@ -65,7 +66,7 @@ public class Part1 : Base
 
             var parts = line.Split(' ', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 
-            mapping.Add((long.Parse(parts[1]), long.Parse(parts[1]) + long.Parse(parts[2]), long.Parse(parts[0]) - long.Parse(parts[1])));
+            mapping.Add((long.Parse(parts[1]), long.FastParse(parts[1]) + long.FastParse(parts[2]), long.FastParse(parts[0]) - long.FastParse(parts[1])));
         }
 
         _mappings.Add(mapping);

@@ -1,4 +1,5 @@
-﻿using AoC.Solutions.Infrastructure;
+﻿using AoC.Solutions.Extensions;
+using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2022._20;
 
@@ -28,7 +29,7 @@ public abstract class Base : Solution
 
         for (var i = 0; i < _length; i++)
         {
-            var value = long.Parse(Input[i]) * key;
+            var value = long.FastParse(Input[i]) * key;
 
             _values[i] = value;
 

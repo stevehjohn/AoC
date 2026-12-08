@@ -1,4 +1,5 @@
-﻿using AoC.Solutions.Infrastructure;
+﻿using AoC.Solutions.Extensions;
+using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2022._07;
 
@@ -44,7 +45,7 @@ public abstract class Base : Solution
             {
                 var key = $"/{string.Join("/", path.Take(i))}";
 
-                var value = long.Parse(line.Split(' ')[0]);
+                var value = long.FastParse(line.Split(' ')[0]);
 
                 if (! DirectorySizes.TryAdd(key, value))
                 {

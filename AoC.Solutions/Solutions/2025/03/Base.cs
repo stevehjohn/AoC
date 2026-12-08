@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2025._03;
@@ -49,6 +50,6 @@ public abstract class Base : Solution
             startPosition = highPosition + 1;
         }
 
-        return long.Parse(new string(result));
+        return long.FastParse(new string(result));
     }
 }

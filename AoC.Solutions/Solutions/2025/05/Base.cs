@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2025._05;
@@ -21,7 +22,7 @@ public abstract class Base : Solution
 
             var parts = line.Split('-');
             
-            Ranges.Add(new Range<long>(long.Parse(parts[0]), long.Parse(parts[1])));
+            Ranges.Add(new Range<long>(long.Parse(parts[0]), long.FastParse(parts[1])));
 
             index++;
         }

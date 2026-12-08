@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using JetBrains.Annotations;
 
 namespace AoC.Solutions.Solutions._2025._05;
@@ -15,7 +16,7 @@ public class Part1 : Base
         
         for (; index < Input.Length; index++)
         {
-            var ingredient = long.Parse(Input[index]);
+            var ingredient = long.FastParse(Input[index]);
             
             for (var i = 0; i < Ranges.Count; i++)
             {

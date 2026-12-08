@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using JetBrains.Annotations;
 
 namespace AoC.Solutions.Solutions._2026._07;
@@ -194,6 +195,6 @@ public class Part2 : Base
 
         var comma = span.IndexOf(',');
 
-        return (long.Parse(span[..comma]), long.Parse(span[(comma + 1)..]));
+        return (long.Parse(span[..comma]), long.FastParse(span[(comma + 1)..]));
     }
 }

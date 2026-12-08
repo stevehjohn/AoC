@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2024._07;
@@ -14,7 +15,7 @@ public abstract class Base : Solution
         {
             var parts = line.Split(':', StringSplitOptions.TrimEntries);
 
-            var expected = long.Parse(parts[0]);
+            var expected = long.FastParse(parts[0]);
 
             var components = parts[1].Split(' ').Select(long.Parse).ToArray();
 

@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using JetBrains.Annotations;
 
 namespace AoC.Solutions.Solutions._2024._22;
@@ -25,11 +26,11 @@ public class Part2 : Base
         {
             generation++;
 
-            var seed = long.Parse(line);
+            var seed = long.FastParse(line);
 
-            var previous = (int) (seed % 10);
+            var previous = seed % 10;
 
-            var key = 0;
+            var key = 0L;
 
             for (var i = 0; i < 2_000; i++)
             {

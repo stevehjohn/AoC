@@ -15,6 +15,6 @@ public abstract class Base : Solution
 
         locationString = locationString[..locationString.IndexOf(']')];
 
-        return (int.FastParse(locationString), long.Parse(split[1]));
+        return (int.FastParse(locationString), long.FastParse(split[1]));
     }
 }

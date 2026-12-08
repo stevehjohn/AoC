@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2026._05;
@@ -63,26 +64,26 @@ public abstract class Base : Solution
         {
             var parts = button.Split("->");
 
-            return n => long.Parse(n.ToString().Replace(parts[0], parts[1]));
+            return n => long.FastParse(n.ToString().Replace(parts[0], parts[1]));
         }
 
         switch (button[0])
         {
             case '*':
             {
-                var multiplier = long.Parse(button[1..]);
+                var multiplier = long.FastParse(button[1..]);
 
                 return n => n * multiplier;
             }
             case '/':
             {
-                var divisor = long.Parse(button[1..]);
+                var divisor = long.FastParse(button[1..]);
 
                 return n => n / divisor;
             }
         }
 
-        var number = long.Parse(button);
+        var number = long.FastParse(button);
 
         long scale = 10;
 

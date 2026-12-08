@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using JetBrains.Annotations;
 
 namespace AoC.Solutions.Solutions._2025._06;
@@ -25,7 +26,7 @@ public class Part1 : Base
 
             for (var x = 0; x < width; x++)
             {
-                var number = long.Parse(numberStrings[x]);
+                var number = long.FastParse(numberStrings[x]);
                 
                 if (y == 0)
                 {

@@ -1,3 +1,4 @@
+using AoC.Solutions.Extensions;
 using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2025._02;
@@ -16,9 +17,9 @@ public abstract class Base : Solution
         {
             var ids = range.Split('-');
 
-            var start = long.Parse(ids[0]);
+            var start = long.FastParse(ids[0]);
 
-            var end = long.Parse(ids[1]);
+            var end = long.FastParse(ids[1]);
 
             var maxDigits = ids[1].Length;
 
