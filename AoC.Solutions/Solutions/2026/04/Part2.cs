@@ -27,8 +27,6 @@ public class Part2 : Base
         var a = new Complex[size];
         
         var b = new Complex[size];
-        
-        var c = new Complex[size];
 
         for (var i = 0; i < n; i++)
         {
@@ -43,9 +41,10 @@ public class Part2 : Base
                 _ => 0
             };
 
-            a[i] = x;
-            b[i] = x * x;
-            c[i] = x * x * x;
+            var squared = x * x;
+
+            a[i] = new Complex(x, squared * x);
+            b[i] = squared;
         }
 
         const FourierOptions options = FourierOptions.Matlab;
@@ -53,12 +52,25 @@ public class Part2 : Base
         Fourier.Forward(a, options);
         
         Fourier.Forward(b, options);
-        
-        Fourier.Forward(c, options);
 
-        for (var i = 0; i < size; i++)
+        var mask = size - 1;
+
+        for (var i = 0; i <= size / 2; i++)
         {
-            a[i] = 2 * (Complex.Conjugate(a[i]) * c[i]).Real - 2 * (b[i].Real * b[i].Real + b[i].Imaginary * b[i].Imaginary);        }
+            var j = -i & mask;
+
+            var p = a[i];
+            
+            var q = a[j];
+            
+            var r = b[i];
+
+            var value = p.Real * q.Imaginary + q.Real * p.Imaginary - 2 * (r.Real * r.Real + r.Imaginary * r.Imaginary);
+
+            a[i] = value;
+            
+            a[j] = value;
+        }
 
         Fourier.Inverse(a, options);
 
@@ -78,7 +90,7 @@ public class Part2 : Base
                 if (conflicts[d])
                 {
                     valid = false;
-                    
+
                     break;
                 }
             }

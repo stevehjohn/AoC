@@ -26,7 +26,7 @@ Tests performed on a 2023 MacBook Pro.
  2015  7.2: 93μs          
  2015  8.1: 26μs          Matchsticks
  2015  8.2: 30μs          
- 2015  9.1: 953μs         All in a single night
+ 2015  9.1: 946μs         All in a single night
  2015  9.2: 37μs          
  2015 10.1: 2,982μs       Elves look, elves say
  2015 10.2: 40,100μs      
@@ -60,7 +60,7 @@ Tests performed on a 2023 MacBook Pro.
  2015 24.2: 18μs          
  2015 25.1: 5μs           Let it snow
             -------------
-            352.431ms    
+            352.424ms    
 
  2016  1.1: 6μs           Manhattan distance
  2016  1.2: 15μs          
@@ -325,7 +325,7 @@ Tests performed on a 2023 MacBook Pro.
  2021  1.1: 47μs          Depth scan
  2021  1.2: 138μs         
  2021  2.1: 40μs          Navigate forward
- 2021  2.2: 40μs          
+ 2021  2.2: 39μs          
  2021  3.1: 51μs          Power consumption
  2021  3.2: 37μs          
  2021  4.1: 930μs         Squid bingo
@@ -373,7 +373,7 @@ Tests performed on a 2023 MacBook Pro.
  2021 24.2: 1μs           
  2021 25.1: 24,301μs      Landing among the cucumbers
             -------------
-            303.131ms    
+            303.130ms    
 
  2022  1.1: 20μs          Calorie counting
  2022  1.2: 29μs          
@@ -455,7 +455,7 @@ Tests performed on a 2023 MacBook Pro.
  2023 13.2: 554μs         
  2023 14.1: 90μs          Parabolic reflector dish
  2023 14.2: 13,713μs      
- 2023 15.1: 175μs         Lens library
+ 2023 15.1: 174μs         Lens library
  2023 15.2: 493μs         
  2023 16.1: 122μs         The floor will be lava
  2023 16.2: 5,394μs       
@@ -477,7 +477,7 @@ Tests performed on a 2023 MacBook Pro.
  2023 24.2: 5,110μs       
  2023 25.1: 489μs         Snowverload
             -------------
-            198.874ms    
+            198.873ms    
 
  2024  1.1: 112μs         Historian hysteria
  2024  1.2: 79μs          
@@ -562,19 +562,19 @@ Tests performed on a 2023 MacBook Pro.
  2026  2.1: 10μs          Fulminating Farmland
  2026  2.2: 5μs           
  2026  3.1: 117μs         Foggy Forest
- 2026  3.2: 2,984μs       
+ 2026  3.2: 2,897μs       
  2026  4.1: 188μs         Perilous Pier
- 2026  4.2: 19,308μs      
+ 2026  4.2: 14,595μs      
  2026  5.1: 12μs          Rhythmic Factory
  2026  5.2: 1,140μs       
  2026  6.1: 1,294μs       Obscured Airfield
  2026  6.2: 616μs         
- 2026  7.1: 129μs         Lava Flows
+ 2026  7.1: 109μs         Lava Flows
  2026  7.2: 5,742μs       
  2026  8.1: 3μs           Word Pass
  2026  8.2: 3μs           
             -------------
-            31.580ms     
+            26.760ms     
 
- 530 puzzles solved in 3.305s, stars awarded: 540.
+ 530 puzzles solved in 3.300s, stars awarded: 540.
 ```
