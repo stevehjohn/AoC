@@ -13,70 +13,56 @@ public class Part2 : Base
     private string SolveLinear()
     {
         var ids = new Dictionary<string, int>();
-        
+
         var equations = new List<(Dictionary<int, double> Terms, double X, double Y)>();
 
         foreach (var line in Input)
         {
             var parts = line.Split(' ');
-            
+
             var terms = new Dictionary<int, double>();
 
-            AddTerm(parts[0], 1);
+            AddTerm(ids, terms, parts[0], 1);
 
             double x = 0;
-            
+
             double y = 0;
 
             switch (parts[2])
             {
                 case "at":
                     (x, y) = Parse(parts[3]);
-                    
+
                     break;
 
                 case "between":
-                    AddTerm(parts[0], 1);
-                    
-                    AddTerm(parts[3], -1);
-                    
-                    AddTerm(parts[5], -1);
-                    
+                    AddTerm(ids, terms, parts[0], 1);
+                    AddTerm(ids, terms, parts[3], -1);
+                    AddTerm(ids, terms, parts[5], -1);
+
                     break;
 
                 default:
                     (x, y) = Parse(parts[2]);
-                    
-                    AddTerm(parts[4], -1);
-                    
+
+                    AddTerm(ids, terms, parts[4], -1);
+
                     break;
             }
 
             equations.Add((terms, x, y));
-
-            void AddTerm(string name, double coefficient)
-            {
-                if (! ids.TryGetValue(name, out var id))
-                {
-                    id = ids.Count;
-                    
-                    ids.Add(name, id);
-                }
-
-                terms[id] = terms.GetValueOrDefault(id) + coefficient;
-            }
         }
 
         var n = ids.Count;
-        
+
         var m = equations.Count;
-        
+
         var matrix = new double[m][];
 
         for (var i = 0; i < m; i++)
         {
             var (terms, x, y) = equations[i];
-            
+
             var row = new double[n + 2];
 
             foreach (var (id, coefficient) in terms)
@@ -85,7 +71,7 @@ public class Part2 : Base
             }
 
             row[n] = x;
-            
+
             row[n + 1] = y;
 
             matrix[i] = row;
@@ -94,7 +80,7 @@ public class Part2 : Base
         const double epsilon = 1e-9;
 
         var pivots = new List<int>();
-        
+
         var rank = 0;
 
         for (var col = 0; col < n && rank < m; col++)
@@ -117,7 +103,7 @@ public class Part2 : Base
             (matrix[rank], matrix[pivot]) = (matrix[pivot], matrix[rank]);
 
             var source = matrix[rank];
-            
+
             var divisor = source[col];
 
             for (var c = col; c < n + 2; c++)
@@ -128,7 +114,7 @@ public class Part2 : Base
             for (var r = rank + 1; r < m; r++)
             {
                 var target = matrix[r];
-                
+
                 var factor = target[col];
 
                 if (Math.Abs(factor) < epsilon)
@@ -145,7 +131,7 @@ public class Part2 : Base
             }
 
             pivots.Add(col);
-            
+
             rank++;
         }
 
@@ -154,13 +140,13 @@ public class Part2 : Base
         query[ids["X"]] = 1;
 
         double resultX = 0;
-        
+
         double resultY = 0;
 
         for (var r = 0; r < rank; r++)
         {
             var col = pivots[r];
-            
+
             var factor = query[col];
 
             if (Math.Abs(factor) < epsilon)
@@ -178,7 +164,7 @@ public class Part2 : Base
             }
 
             resultX += factor * row[n];
-            
+
             resultY += factor * row[n + 1];
         }
 
@@ -188,14 +174,26 @@ public class Part2 : Base
         }
 
         return $"{Math.Round(resultX)},{Math.Round(resultY)}";
+    }
 
-        static (double X, double Y) Parse(string value)
+    private static void AddTerm(Dictionary<string, int> ids, Dictionary<int, double> terms, string name, double coefficient)
+    {
+        if (! ids.TryGetValue(name, out var id))
         {
-            var span = value.AsSpan();
-            
-            var comma = span.IndexOf(',');
+            id = ids.Count;
 
-            return (long.Parse(span[..comma]), long.Parse(span[(comma + 1)..]));
+            ids.Add(name, id);
         }
+
+        terms[id] = terms.GetValueOrDefault(id) + coefficient;
+    }
+
+    private static (double X, double Y) Parse(string value)
+    {
+        var span = value.AsSpan();
+
+        var comma = span.IndexOf(',');
+
+        return (long.Parse(span[..comma]), long.Parse(span[(comma + 1)..]));
     }
 }
