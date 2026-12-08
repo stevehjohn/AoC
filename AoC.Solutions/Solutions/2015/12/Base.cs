@@ -4,5 +4,5 @@ namespace AoC.Solutions.Solutions._2015._12;
 
 public abstract class Base : Solution
 {
-    public override string Description => "Json abacus";
+    public override string Description => "JSON abacus";
 }

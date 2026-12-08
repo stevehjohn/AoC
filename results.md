@@ -10,7 +10,7 @@ Tests performed on a 2023 MacBook Pro.
 - 2TB SSD
 
 ```
- 2015  1.1: 90μs          Not quite lisp
+ 2015  1.1: 90μs          Not quite Lisp
  2015  1.2: 9μs           
  2015  2.1: 383μs         Wrapping paper
  2015  2.2: 434μs         
@@ -32,7 +32,7 @@ Tests performed on a 2023 MacBook Pro.
  2015 10.2: 40,100μs      
  2015 11.1: 1,866μs       Password policy
  2015 11.2: 6,654μs       
- 2015 12.1: 89μs          Json abacus
+ 2015 12.1: 89μs          JSON abacus
  2015 12.2: 2,708μs       
  2015 13.1: 57μs          Knights of the dinner table
  2015 13.2: 66μs          
