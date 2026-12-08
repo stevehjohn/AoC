@@ -4,7 +4,7 @@ namespace AoC.Solutions.Solutions._2018._07;
 
 public abstract class Base : Solution
 {
-    public override string Description => "Ikea sleigh";
+    public override string Description => "IKEA sleigh";
 
     protected readonly Dictionary<char, List<char>> Steps = new();
 

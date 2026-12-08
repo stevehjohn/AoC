@@ -5,7 +5,7 @@ namespace AoC.Solutions.Solutions._2019._23;
 
 public abstract class Base : Solution
 {
-    public override string Description => "IntCode network (CPU used unmodified)";
+    public override string Description => "Intcode network (CPU used unmodified)";
 
     protected long RunNetwork(bool hasNat = false)
     {

@@ -4,7 +4,7 @@ namespace AoC.Solutions.Solutions._2020._11;
 
 public abstract class Base : Solution
 {
-    public override string Description => "Conway's game of seating";
+    public override string Description => "Conway's Game of Seating";
 
     protected int Width;
 
