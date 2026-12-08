@@ -36,7 +36,7 @@ Tests performed on a 2023 MacBook Pro.
  2015 12.2: 2,708μs       
  2015 13.1: 57μs          Knights of the dinner table
  2015 13.2: 66μs          
- 2015 14.1: 1,330μs       Reindeer olympics
+ 2015 14.1: 1,330μs       Reindeer Olympics
  2015 14.2: 1,385μs       
  2015 15.1: 723μs         Science for hungry people
  2015 15.2: 722μs         
@@ -166,7 +166,7 @@ Tests performed on a 2023 MacBook Pro.
             -------------
             309.930ms    
 
- 2018  1.1: 16μs          Tardis calibration
+ 2018  1.1: 16μs          TARDIS calibration
  2018  1.2: 3,236μs       
  2018  2.1: 297μs         Warehouse checksum
  2018  2.2: 173μs         
@@ -178,7 +178,7 @@ Tests performed on a 2023 MacBook Pro.
  2018  5.2: 3,520μs       
  2018  6.1: 8,045μs       Safe coordinates
  2018  6.2: 5,368μs       
- 2018  7.1: 48μs          Ikea sleigh
+ 2018  7.1: 48μs          IKEA sleigh
  2018  7.2: 222μs         
  2018  8.1: 4,888μs       Navigation licensing
  2018  8.2: 4,941μs       
@@ -194,7 +194,7 @@ Tests performed on a 2023 MacBook Pro.
  2018 13.2: 31,589μs      
  2018 14.1: 1,670μs       Elf recipes
  2018 14.2: 72,792μs      
- 2018 15.1: 9,028μs       Elves vs Goblins
+ 2018 15.1: 9,028μs       Elves vs goblins
  2018 15.2: 41,873μs      
  2018 16.1: 511μs         Opcode reverse-engineering
  2018 16.2: 725μs         
@@ -202,7 +202,7 @@ Tests performed on a 2023 MacBook Pro.
  2018 17.2: 15,250μs      
  2018 18.1: 396μs         I'm a lumberjack...
  2018 18.2: 17,630μs      
- 2018 19.1: 17,923μs      Tardis halting problem
+ 2018 19.1: 17,923μs      TARDIS halting problem
  2018 19.2: 11μs          
  2018 20.1: 3,075μs       Regex maze
  2018 20.2: 3,791μs       
@@ -262,9 +262,9 @@ Tests performed on a 2023 MacBook Pro.
  2019 21.2: 2,272μs       
  2019 22.1: 362μs         Space shuffle
  2019 22.2: 26μs          
- 2019 23.1: 1,709μs       IntCode network (CPU used unmodified)
+ 2019 23.1: 1,709μs       Intcode network (CPU used unmodified)
  2019 23.2: 2,541μs       
- 2019 24.1: 8μs           Wastl's game of life
+ 2019 24.1: 8μs           Wastl's Game of Life
  2019 24.2: 6,656μs       
  2019 25.1: 16,447μs      Airlock password (CPU used unmodified)
             -------------
@@ -290,7 +290,7 @@ Tests performed on a 2023 MacBook Pro.
  2020  9.2: 30μs          
  2020 10.1: 19μs          Joltage meter
  2020 10.2: 24μs          
- 2020 11.1: 2,990μs       Conway's game of seating
+ 2020 11.1: 2,990μs       Conway's Game of Seating
  2020 11.2: 4,239μs       
  2020 12.1: 18μs          Evergreen ship sailing
  2020 12.2: 24μs          
@@ -557,21 +557,21 @@ Tests performed on a 2023 MacBook Pro.
             -------------
             49.986ms     
 
- 2026  1.1: 15μs          Dusty shed
+ 2026  1.1: 15μs          Dusty Shed
  2026  1.2: 14μs          
- 2026  2.1: 10μs          Fulminating farmland
+ 2026  2.1: 10μs          Fulminating Farmland
  2026  2.2: 5μs           
- 2026  3.1: 117μs         Foggy forest
+ 2026  3.1: 117μs         Foggy Forest
  2026  3.2: 2,897μs       
- 2026  4.1: 188μs         Perilous pier
+ 2026  4.1: 188μs         Perilous Pier
  2026  4.2: 14,595μs      
- 2026  5.1: 12μs          Rhythmic factory
+ 2026  5.1: 12μs          Rhythmic Factory
  2026  5.2: 1,118μs       
- 2026  6.1: 1,294μs       Obscured airfield
+ 2026  6.1: 1,294μs       Obscured Airfield
  2026  6.2: 616μs         
- 2026  7.1: 109μs         Lava flows
+ 2026  7.1: 109μs         Lava Flows
  2026  7.2: 5,742μs       
- 2026  8.1: 2μs           Word pass
+ 2026  8.1: 2μs           Word Pass
  2026  8.2: 2μs           
             -------------
             26.736ms     

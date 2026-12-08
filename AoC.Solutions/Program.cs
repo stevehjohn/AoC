@@ -300,11 +300,22 @@ public static class Program
 
                 var time = int.FastParse(line[12..].Split(' ', StringSplitOptions.TrimEntries)[0][..^2]);
 
-                if ((time == 0 || result.Value.Microseconds < time) && line != result.Value.Summary)
+                if (time == 0 || result.Value.Microseconds < time)
                 {
                     file[index] = result.Value.Summary;
 
                     updated++;
+                }
+                else
+                {
+                    const int titleOffset = 26;
+
+                    var newLine = line[..titleOffset] + result.Value.Summary[titleOffset..];
+
+                    if (line != newLine)
+                    {
+                        file[index] = newLine;
+                    }
                 }
             }
         }
