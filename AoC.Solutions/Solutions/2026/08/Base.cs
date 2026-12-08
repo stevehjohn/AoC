@@ -5,7 +5,7 @@ namespace AoC.Solutions.Solutions._2026._08;
 
 public abstract class Base : Solution
 {
-    public override string Description => "Word Pass";
+    public override string Description => "Word pass";
 
     protected string Solve(long offset = 0)
     {

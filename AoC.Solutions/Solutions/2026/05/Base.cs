@@ -5,7 +5,7 @@ namespace AoC.Solutions.Solutions._2026._05;
 
 public abstract class Base : Solution
 {
-    public override string Description => "Rhythmic Factory";
+    public override string Description => "Rhythmic factory";
 
     protected long Solve(int maxPresses, long maxValue)
     {

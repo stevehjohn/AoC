@@ -255,7 +255,7 @@ Tests performed on a 2023 MacBook Pro.
  2019 18.1: 6,797μs       Maze and keys
  2019 18.2: 1,883μs       
  2019 19.1: 25,254μs      Tractorrr (CPU used unmodified)
- 2019 19.2: 24,978μs      
+ 2019 19.2: 24,696μs      
  2019 20.1: 251μs         Doughnut maze
  2019 20.2: 5,891μs       
  2019 21.1: 165μs         Jumping droids (CPU used unmodified)
@@ -268,7 +268,7 @@ Tests performed on a 2023 MacBook Pro.
  2019 24.2: 6,656μs       
  2019 25.1: 16,447μs      Airlock password (CPU used unmodified)
             -------------
-            222.172ms    
+            221.890ms    
 
  2020  1.1: 22μs          Expenses
  2020  1.2: 106μs         
@@ -557,24 +557,24 @@ Tests performed on a 2023 MacBook Pro.
             -------------
             49.986ms     
 
- 2026  1.1: 15μs          Dusty Shed
+ 2026  1.1: 15μs          Dusty shed
  2026  1.2: 14μs          
- 2026  2.1: 10μs          Fulminating Farmland
+ 2026  2.1: 10μs          Fulminating farmland
  2026  2.2: 5μs           
- 2026  3.1: 117μs         Foggy Forest
+ 2026  3.1: 117μs         Foggy forest
  2026  3.2: 2,897μs       
- 2026  4.1: 188μs         Perilous Pier
+ 2026  4.1: 188μs         Perilous pier
  2026  4.2: 14,595μs      
- 2026  5.1: 12μs          Rhythmic Factory
+ 2026  5.1: 12μs          Rhythmic factory
  2026  5.2: 1,118μs       
- 2026  6.1: 1,294μs       Obscured Airfield
+ 2026  6.1: 1,294μs       Obscured airfield
  2026  6.2: 616μs         
- 2026  7.1: 109μs         Lava Flows
+ 2026  7.1: 109μs         Lava flows
  2026  7.2: 5,742μs       
- 2026  8.1: 2μs           Word Pass
+ 2026  8.1: 2μs           Word pass
  2026  8.2: 2μs           
             -------------
             26.736ms     
 
- 530 puzzles solved in 3.300s, stars awarded: 540.
+ 530 puzzles solved in 3.299s, stars awarded: 540.
 ```

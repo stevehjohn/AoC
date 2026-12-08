@@ -5,7 +5,7 @@ namespace AoC.Solutions.Solutions._2026._01;
 
 public abstract class Base : Solution
 {
-    public override string Description => "Dusty Shed";
+    public override string Description => "Dusty shed";
 
     private int[] _data;
 

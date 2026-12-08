@@ -4,5 +4,5 @@ namespace AoC.Solutions.Solutions._2026._07;
 
 public abstract class Base : Solution
 {
-    public override string Description => "Lava Flows";
+    public override string Description => "Lava flows";
 }

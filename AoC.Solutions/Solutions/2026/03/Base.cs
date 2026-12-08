@@ -4,7 +4,7 @@ namespace AoC.Solutions.Solutions._2026._03;
 
 public abstract class Base : Solution
 {
-    public override string Description => "Foggy Forest";
+    public override string Description => "Foggy forest";
 
     protected string Solve(bool allowRotation)
     {
