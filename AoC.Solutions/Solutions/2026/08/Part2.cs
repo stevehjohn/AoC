@@ -7,6 +7,6 @@ public class Part2 : Base
 {
     public override string GetAnswer()
     {
-        return "Unknown";
+        return Solve(100_000_000_000_000);
     }
 }
