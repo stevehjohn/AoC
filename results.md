@@ -531,7 +531,7 @@ Tests performed on a 2023 MacBook Pro.
             -------------
             162.508ms    
 
- 2025  1.1: 98μs          Secret Entrance
+ 2025  1.1: 98μs          Secret entrance
  2025  1.2: 78μs          
  2025  2.1: 14μs          Gift shop
  2025  2.2: 22μs          
@@ -557,21 +557,21 @@ Tests performed on a 2023 MacBook Pro.
             -------------
             49.986ms     
 
- 2026  1.1: 15μs          Dusty Shed
+ 2026  1.1: 15μs          Dusty shed
  2026  1.2: 14μs          
- 2026  2.1: 10μs          Fulminating Farmland
+ 2026  2.1: 10μs          Fulminating farmland
  2026  2.2: 5μs           
- 2026  3.1: 117μs         Foggy Forest
+ 2026  3.1: 117μs         Foggy forest
  2026  3.2: 2,897μs       
- 2026  4.1: 188μs         Perilous Pier
+ 2026  4.1: 188μs         Perilous pier
  2026  4.2: 14,595μs      
- 2026  5.1: 12μs          Rhythmic Factory
+ 2026  5.1: 12μs          Rhythmic factory
  2026  5.2: 1,118μs       
- 2026  6.1: 1,294μs       Obscured Airfield
+ 2026  6.1: 1,294μs       Obscured airfield
  2026  6.2: 616μs         
- 2026  7.1: 109μs         Lava Flows
+ 2026  7.1: 109μs         Lava flows
  2026  7.2: 5,742μs       
- 2026  8.1: 2μs           Word Pass
+ 2026  8.1: 2μs           Word pass
  2026  8.2: 2μs           
             -------------
             26.736ms     
