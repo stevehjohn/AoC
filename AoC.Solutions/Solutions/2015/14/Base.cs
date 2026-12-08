@@ -5,7 +5,7 @@ namespace AoC.Solutions.Solutions._2015._14;
 
 public abstract class Base : Solution
 {
-    public override string Description => "Reindeer olympics";
+    public override string Description => "Reindeer Olympics";
 
     protected readonly List<Reindeer> Reindeer = [];
 
