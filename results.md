@@ -26,7 +26,7 @@ Tests performed on a 2023 MacBook Pro.
  2015  7.2: 93μs          
  2015  8.1: 26μs          Matchsticks
  2015  8.2: 30μs          
- 2015  9.1: 956μs         All in a single night
+ 2015  9.1: 953μs         All in a single night
  2015  9.2: 37μs          
  2015 10.1: 2,982μs       Elves look, elves say
  2015 10.2: 40,100μs      
@@ -60,7 +60,7 @@ Tests performed on a 2023 MacBook Pro.
  2015 24.2: 18μs          
  2015 25.1: 5μs           Let it snow
             -------------
-            352.434ms    
+            352.431ms    
 
  2016  1.1: 6μs           Manhattan distance
  2016  1.2: 15μs          
@@ -362,7 +362,7 @@ Tests performed on a 2023 MacBook Pro.
  2021 19.1: 16,755μs      3D scanners and beacons
  2021 19.2: 16,693μs      
  2021 20.1: 1,103μs       NCIS image enhancement
- 2021 20.2: 2,178μs       
+ 2021 20.2: 2,163μs       
  2021 21.1: 12μs          Quantum dice
  2021 21.2: 16,105μs      
  2021 22.1: 1,877μs       Reactor reboot
@@ -373,7 +373,7 @@ Tests performed on a 2023 MacBook Pro.
  2021 24.2: 1μs           
  2021 25.1: 24,301μs      Landing among the cucumbers
             -------------
-            303.146ms    
+            303.131ms    
 
  2022  1.1: 20μs          Calorie counting
  2022  1.2: 29μs          
@@ -566,14 +566,15 @@ Tests performed on a 2023 MacBook Pro.
  2026  4.1: 188μs         Perilous Pier
  2026  4.2: 19,308μs      
  2026  5.1: 12μs          Rhythmic Factory
- 2026  5.2: 1,148μs       
+ 2026  5.2: 1,140μs       
  2026  6.1: 1,294μs       Obscured Airfield
  2026  6.2: 616μs         
  2026  7.1: 129μs         Lava Flows
- 2026  7.2: 5,777μs       
+ 2026  7.2: 5,742μs       
  2026  8.1: 3μs           Word Pass
+ 2026  8.2: 3μs           
             -------------
-            31.620ms     
+            31.580ms     
 
- 529 puzzles solved in 3.305s, stars awarded: 539.
+ 530 puzzles solved in 3.305s, stars awarded: 540.
 ```
