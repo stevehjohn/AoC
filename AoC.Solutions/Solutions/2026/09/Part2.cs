@@ -18,6 +18,10 @@ public class Part2 : Base
         0b101010
     ];
 
+    private readonly List<int> _active = [];
+
+    private int[] _offsets;
+
     public override string GetAnswer()
     {
         var height = Input.Length;
@@ -28,9 +32,9 @@ public class Part2 : Base
 
         var cells = new int[stride * (height + 2)];
 
-        var active = new List<int>();
+        _active.Clear();
 
-        int[] offsets = [-stride, 1, stride, -1];
+        _offsets = [-stride, 1, stride, -1];
 
         for (var y = 0; y < height; y++)
         {
@@ -53,7 +57,7 @@ public class Part2 : Base
 
                 if (cells[index] != 0)
                 {
-                    active.Add(index);
+                    _active.Add(index);
                 }
             }
         }
@@ -62,7 +66,7 @@ public class Part2 : Base
 
         var total = 0L;
 
-        foreach (var index in active)
+        foreach (var index in _active)
         {
             var x = index % stride - 1;
 
@@ -74,236 +78,236 @@ public class Part2 : Base
         }
 
         return total.ToString();
+    }
 
-        int[] Solve(int[] board)
+    private int[] Solve(int[] board)
+    {
+        if (! Propagate(board))
         {
-            if (! Propagate(board))
-            {
-                return null;
-            }
-
-            var best = -1;
-
-            var minimum = 7;
-
-            foreach (var index in active)
-            {
-                var count = BitOperations.PopCount((uint) board[index]);
-
-                if (count > 1 && count < minimum)
-                {
-                    best = index;
-                    
-                    minimum = count;
-
-                    if (count == 2)
-                    {
-                        break;
-                    }
-                }
-            }
-
-            if (best == -1)
-            {
-                return board;
-            }
-
-            var candidates = board[best];
-
-            while (candidates != 0)
-            {
-                var candidate = candidates & -candidates;
-                
-                candidates ^= candidate;
-
-                var copy = (int[]) board.Clone();
-                
-                copy[best] = candidate;
-
-                var result = Solve(copy);
-
-                if (result != null)
-                {
-                    return result;
-                }
-            }
-
             return null;
         }
 
-        bool Propagate(int[] board)
-        {
-            var queue = new Queue<int>(active);
-            
-            var queued = new bool[board.Length];
+        var best = -1;
 
-            foreach (var index in active)
+        var minimum = 7;
+
+        foreach (var index in _active)
+        {
+            var count = BitOperations.PopCount((uint) board[index]);
+
+            if (count > 1 && count < minimum)
             {
-                queued[index] = true;
+                best = index;
+
+                minimum = count;
+
+                if (count == 2)
+                {
+                    break;
+                }
+            }
+        }
+
+        if (best == -1)
+        {
+            return board;
+        }
+
+        var candidates = board[best];
+
+        while (candidates != 0)
+        {
+            var candidate = candidates & -candidates;
+
+            candidates ^= candidate;
+
+            var copy = (int[]) board.Clone();
+
+            copy[best] = candidate;
+
+            var result = Solve(copy);
+
+            if (result != null)
+            {
+                return result;
+            }
+        }
+
+        return null;
+    }
+
+    private bool Propagate(int[] board)
+    {
+        var queue = new Queue<int>(_active);
+
+        var queued = new bool[board.Length];
+
+        foreach (var index in _active)
+        {
+            queued[index] = true;
+        }
+
+        var parent = new int[board.Length];
+
+        var size = new int[board.Length];
+
+        while (true)
+        {
+            while (queue.TryDequeue(out var index))
+            {
+                queued[index] = false;
+
+                var previous = board[index];
+
+                var candidates = previous;
+
+                for (var d = 0; d < 4; d++)
+                {
+                    var neighbour = board[index + _offsets[d]];
+
+                    var opposite = Connections[d ^ 2];
+
+                    if ((neighbour & opposite) == 0)
+                    {
+                        candidates &= ~Connections[d];
+                    }
+                    else if ((neighbour & ~opposite) == 0)
+                    {
+                        candidates &= Connections[d];
+                    }
+                }
+
+                if (candidates == 0)
+                {
+                    return false;
+                }
+
+                if (candidates != previous)
+                {
+                    board[index] = candidates;
+
+                    EnqueueNeighbours(board, index, queue, queued);
+                }
             }
 
-            var parent = new int[board.Length];
-            
-            var size = new int[board.Length];
-
-            while (true)
+            foreach (var index in _active)
             {
-                while (queue.TryDequeue(out var index))
+                parent[index] = index;
+
+                size[index] = 1;
+            }
+
+            foreach (var index in _active)
+            {
+                for (var d = 1; d <= 2; d++)
                 {
-                    queued[index] = false;
-
-                    var previous = board[index];
-                    
-                    var candidates = previous;
-
-                    for (var d = 0; d < 4; d++)
+                    if ((board[index] & ~Connections[d]) != 0)
                     {
-                        var neighbour = board[index + offsets[d]];
-
-                        var opposite = Connections[d ^ 2];
-
-                        if ((neighbour & opposite) == 0)
-                        {
-                            candidates &= ~Connections[d];
-                        }
-                        else if ((neighbour & ~opposite) == 0)
-                        {
-                            candidates &= Connections[d];
-                        }
+                        continue;
                     }
 
-                    if (candidates == 0)
+                    var next = index + _offsets[d];
+
+                    var a = Find(parent, index);
+
+                    var b = Find(parent, next);
+
+                    if (a == b)
+                    {
+                        if (size[a] != _active.Count)
+                        {
+                            return false;
+                        }
+                    }
+                    else
+                    {
+                        if (size[a] < size[b])
+                        {
+                            (a, b) = (b, a);
+                        }
+
+                        parent[b] = a;
+
+                        size[a] += size[b];
+                    }
+                }
+            }
+
+            foreach (var index in _active)
+            {
+                for (var d = 1; d <= 2; d++)
+                {
+                    var connection = Connections[d];
+
+                    var candidates = board[index];
+
+                    if ((candidates & connection) == 0 || (candidates & ~connection) == 0)
+                    {
+                        continue;
+                    }
+
+                    var next = index + _offsets[d];
+
+                    var root = Find(parent, index);
+
+                    if (root != Find(parent, next) || size[root] == _active.Count)
+                    {
+                        continue;
+                    }
+
+                    board[index] &= ~connection;
+
+                    board[next] &= ~Connections[d ^ 2];
+
+                    if (board[index] == 0 || board[next] == 0)
                     {
                         return false;
                     }
 
-                    if (candidates != previous)
-                    {
-                        board[index] = candidates;
-                        
-                        EnqueueNeighbours(index);
-                    }
-                }
+                    Enqueue(board, index, queue, queued);
 
-                foreach (var index in active)
-                {
-                    parent[index] = index;
-                    
-                    size[index] = 1;
-                }
+                    Enqueue(board, next, queue, queued);
 
-                foreach (var index in active)
-                {
-                    for (var d = 1; d <= 2; d++)
-                    {
-                        if ((board[index] & ~Connections[d]) != 0)
-                        {
-                            continue;
-                        }
+                    EnqueueNeighbours(board, index, queue, queued);
 
-                        var next = index + offsets[d];
-
-                        var a = Find(index);
-                        
-                        var b = Find(next);
-
-                        if (a == b)
-                        {
-                            if (size[a] != active.Count)
-                            {
-                                return false;
-                            }
-                        }
-                        else
-                        {
-                            if (size[a] < size[b])
-                            {
-                                (a, b) = (b, a);
-                            }
-
-                            parent[b] = a;
-                            
-                            size[a] += size[b];
-                        }
-                    }
-                }
-
-                foreach (var index in active)
-                {
-                    for (var d = 1; d <= 2; d++)
-                    {
-                        var connection = Connections[d];
-
-                        var candidates = board[index];
-
-                        if ((candidates & connection) == 0 || (candidates & ~connection) == 0)
-                        {
-                            continue;
-                        }
-
-                        var next = index + offsets[d];
-                        
-                        var root = Find(index);
-
-                        if (root != Find(next) || size[root] == active.Count)
-                        {
-                            continue;
-                        }
-
-                        board[index] &= ~connection;
-                        
-                        board[next] &= ~Connections[d ^ 2];
-
-                        if (board[index] == 0 || board[next] == 0)
-                        {
-                            return false;
-                        }
-
-                        Enqueue(index);
-                        
-                        Enqueue(next);
-
-                        EnqueueNeighbours(index);
-                        
-                        EnqueueNeighbours(next);
-                    }
-                }
-
-                if (queue.Count == 0)
-                {
-                    return true;
+                    EnqueueNeighbours(board, next, queue, queued);
                 }
             }
 
-            int Find(int index)
+            if (queue.Count == 0)
             {
-                while (parent[index] != index)
-                {
-                    parent[index] = parent[parent[index]];
-                    
-                    index = parent[index];
-                }
-
-                return index;
+                return true;
             }
+        }
+    }
 
-            void Enqueue(int index)
-            {
-                if (board[index] != 0 && ! queued[index])
-                {
-                    queue.Enqueue(index);
-                    
-                    queued[index] = true;
-                }
-            }
+    private static int Find(int[] parent, int index)
+    {
+        while (parent[index] != index)
+        {
+            parent[index] = parent[parent[index]];
 
-            void EnqueueNeighbours(int index)
-            {
-                foreach (var offset in offsets)
-                {
-                    Enqueue(index + offset);
-                }
-            }
+            index = parent[index];
+        }
+
+        return index;
+    }
+
+    private static void Enqueue(int[] board, int index, Queue<int> queue, bool[] queued)
+    {
+        if (board[index] != 0 && ! queued[index])
+        {
+            queue.Enqueue(index);
+
+            queued[index] = true;
+        }
+    }
+
+    private void EnqueueNeighbours(int[] board, int index, Queue<int> queue, bool[] queued)
+    {
+        foreach (var offset in _offsets)
+        {
+            Enqueue(board, index + offset, queue, queued);
         }
     }
 }
