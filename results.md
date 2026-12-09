@@ -570,12 +570,13 @@ Tests performed on a 2023 MacBook Pro.
  2026  6.1: 1,294μs       Obscured airfield
  2026  6.2: 616μs         
  2026  7.1: 109μs         Lava flows
- 2026  7.2: 5,742μs       
+ 2026  7.2: 5,722μs       
  2026  8.1: 2μs           Word pass
  2026  8.2: 2μs           
- 2026  9.1: 873μs         Puzzle 09
+ 2026  9.1: 774μs         Peaceful parlour
+ 2026  9.2: 3,310μs       
             -------------
-            27.609ms     
+            30.800ms     
 
- 531 puzzles solved in 3.300s, stars awarded: 541.
+ 532 puzzles solved in 3.303s, stars awarded: 542.
 ```
