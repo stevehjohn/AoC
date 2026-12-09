@@ -5,6 +5,8 @@ namespace AoC.Solutions.Solutions._2026._09;
 
 public abstract class Base : Solution
 {
+    public override string Description => "Peaceful parlour";
+
     private const int All = 0b111111;
 
     private static readonly int[] Costs = [2, 3, 5, 7, 11, 13];
@@ -22,8 +24,6 @@ public abstract class Base : Solution
     private int[] _offsets;
 
     private int _stride;
-
-    public override string Description => "Peaceful parlour";
 
     protected long Solve(bool complete)
     {
