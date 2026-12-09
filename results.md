@@ -574,9 +574,9 @@ Tests performed on a 2023 MacBook Pro.
  2026  8.1: 2μs           Word pass
  2026  8.2: 2μs           
  2026  9.1: 774μs         Peaceful parlour
- 2026  9.2: 3,310μs       
+ 2026  9.2: 3,084μs       
             -------------
-            30.800ms     
+            30.574ms     
 
  532 puzzles solved in 3.303s, stars awarded: 542.
 ```

@@ -6,78 +6,13 @@ namespace AoC.Solutions.Solutions._2026._09;
 [UsedImplicitly]
 public class Part2 : Base
 {
-    private const int All = 0b111111;
-
-    private static readonly int[] Costs = [2, 3, 5, 7, 11, 13];
-
-    private static readonly int[] Connections =
-    [
-        0b110001,
-        0b010110,
-        0b001101,
-        0b101010
-    ];
-
-    private readonly List<int> _active = [];
-
-    private int[] _offsets;
-
     public override string GetAnswer()
     {
-        var height = Input.Length;
+        var board = Initialise();
 
-        var width = Input[0].Length;
+        var solution = Solve(board) ?? throw new InvalidOperationException("No solution");
 
-        var stride = width + 2;
-
-        var cells = new int[stride * (height + 2)];
-
-        _active.Clear();
-
-        _offsets = [-stride, 1, stride, -1];
-
-        for (var y = 0; y < height; y++)
-        {
-            for (var x = 0; x < width; x++)
-            {
-                var index = (y + 1) * stride + x + 1;
-
-                cells[index] = Input[y][x] switch
-                {
-                    '|' => 1 << 0,
-                    '-' => 1 << 1,
-                    'F' => 1 << 2,
-                    '7' => 1 << 3,
-                    'L' => 1 << 4,
-                    'J' => 1 << 5,
-                    '.' => All,
-                    '#' => 0,
-                    _ => throw new InvalidOperationException()
-                };
-
-                if (cells[index] != 0)
-                {
-                    _active.Add(index);
-                }
-            }
-        }
-
-        var solution = Solve(cells) ?? throw new InvalidOperationException("No solution");
-
-        var total = 0L;
-
-        foreach (var index in _active)
-        {
-            var x = index % stride - 1;
-
-            var y = index / stride - 1;
-
-            var cost = Costs[BitOperations.TrailingZeroCount(solution[index])];
-
-            total += cost * (1L + y + 1000L * x);
-        }
-
-        return total.ToString();
+        return CalculateCost(solution).ToString();
     }
 
     private int[] Solve(int[] board)
@@ -91,7 +26,7 @@ public class Part2 : Base
 
         var minimum = 7;
 
-        foreach (var index in _active)
+        foreach (var index in Active)
         {
             var count = BitOperations.PopCount((uint) board[index]);
 
@@ -138,14 +73,7 @@ public class Part2 : Base
 
     private bool Propagate(int[] board)
     {
-        var queue = new Queue<int>(_active);
-
-        var queued = new bool[board.Length];
-
-        foreach (var index in _active)
-        {
-            queued[index] = true;
-        }
+        var (queue, queued) = InitialiseQueue(board);
 
         var parent = new int[board.Length];
 
@@ -153,51 +81,19 @@ public class Part2 : Base
 
         while (true)
         {
-            while (queue.TryDequeue(out var index))
+            if (! PropagateLocal(board, queue, queued))
             {
-                queued[index] = false;
-
-                var previous = board[index];
-
-                var candidates = previous;
-
-                for (var d = 0; d < 4; d++)
-                {
-                    var neighbour = board[index + _offsets[d]];
-
-                    var opposite = Connections[d ^ 2];
-
-                    if ((neighbour & opposite) == 0)
-                    {
-                        candidates &= ~Connections[d];
-                    }
-                    else if ((neighbour & ~opposite) == 0)
-                    {
-                        candidates &= Connections[d];
-                    }
-                }
-
-                if (candidates == 0)
-                {
-                    return false;
-                }
-
-                if (candidates != previous)
-                {
-                    board[index] = candidates;
-
-                    EnqueueNeighbours(board, index, queue, queued);
-                }
+                return false;
             }
 
-            foreach (var index in _active)
+            foreach (var index in Active)
             {
                 parent[index] = index;
 
                 size[index] = 1;
             }
 
-            foreach (var index in _active)
+            foreach (var index in Active)
             {
                 for (var d = 1; d <= 2; d++)
                 {
@@ -206,7 +102,7 @@ public class Part2 : Base
                         continue;
                     }
 
-                    var next = index + _offsets[d];
+                    var next = index + Offsets[d];
 
                     var a = Find(parent, index);
 
@@ -214,7 +110,7 @@ public class Part2 : Base
 
                     if (a == b)
                     {
-                        if (size[a] != _active.Count)
+                        if (size[a] != Active.Count)
                         {
                             return false;
                         }
@@ -233,7 +129,7 @@ public class Part2 : Base
                 }
             }
 
-            foreach (var index in _active)
+            foreach (var index in Active)
             {
                 for (var d = 1; d <= 2; d++)
                 {
@@ -246,11 +142,11 @@ public class Part2 : Base
                         continue;
                     }
 
-                    var next = index + _offsets[d];
+                    var next = index + Offsets[d];
 
                     var root = Find(parent, index);
 
-                    if (root != Find(parent, next) || size[root] == _active.Count)
+                    if (root != Find(parent, next) || size[root] == Active.Count)
                     {
                         continue;
                     }
@@ -291,23 +187,5 @@ public class Part2 : Base
         }
 
         return index;
-    }
-
-    private static void Enqueue(int[] board, int index, Queue<int> queue, bool[] queued)
-    {
-        if (board[index] != 0 && ! queued[index])
-        {
-            queue.Enqueue(index);
-
-            queued[index] = true;
-        }
-    }
-
-    private void EnqueueNeighbours(int[] board, int index, Queue<int> queue, bool[] queued)
-    {
-        foreach (var offset in _offsets)
-        {
-            Enqueue(board, index + offset, queue, queued);
-        }
     }
 }
