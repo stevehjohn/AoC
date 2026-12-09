@@ -573,8 +573,9 @@ Tests performed on a 2023 MacBook Pro.
  2026  7.2: 5,742μs       
  2026  8.1: 2μs           Word pass
  2026  8.2: 2μs           
+ 2026  9.1: 873μs         Puzzle 09
             -------------
-            26.736ms     
+            27.609ms     
 
- 530 puzzles solved in 3.299s, stars awarded: 540.
+ 531 puzzles solved in 3.300s, stars awarded: 541.
 ```
