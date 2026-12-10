@@ -12,7 +12,7 @@ namespace AoC.Visualisations.Visualisations._2025._12;
 public class Visualisation : VisualisationBase<PuzzleState>
 {
     private const int Pause = 750;
-    
+
     private const int Width = 50;
 
     private const int Height = 50;
@@ -103,12 +103,12 @@ public class Visualisation : VisualisationBase<PuzzleState>
         {
             case true when _areaIndex > 0 && gameTime.TotalGameTime.TotalMilliseconds - _lastCompletion < Pause:
                 base.Update(gameTime);
-            
+
                 return;
-            
+
             case true when _areaIndex >= _puzzleState.Areas.Count:
                 return;
-            
+
             case true:
             {
                 _area = _puzzleState.Areas[_areaIndex++];
@@ -131,24 +131,24 @@ public class Visualisation : VisualisationBase<PuzzleState>
                 }
 
                 _filledCells = [];
-            
+
                 var centerX = _area.Width / 2;
 
                 var centerY = _area.Height / 2;
-            
+
                 var startX = centerX + _random.Next(-2, 3);
-            
+
                 var startY = centerY + _random.Next(-2, 3);
-            
+
                 _availablePositions =
                 [
                     new Coordinate(Math.Clamp(startX, 0, _area.Width - 3), Math.Clamp(startY, 0, _area.Height - 3))
                 ];
 
                 _backgroundColour = Color.Black;
-            
+
                 _needArea = false;
-                
+
                 break;
             }
         }
@@ -261,36 +261,38 @@ public class Visualisation : VisualisationBase<PuzzleState>
             _needArea = true;
 
             _lastCompletion = gameTime.TotalGameTime.TotalMilliseconds;
-            
+
             return;
         }
 
         var positionsToTry = new List<Coordinate>(_availablePositions);
-        
+
         for (var i = positionsToTry.Count - 1; i > 0; i--)
         {
             var j = _random.Next(i + 1);
-            
+
             (positionsToTry[i], positionsToTry[j]) = (positionsToTry[j], positionsToTry[i]);
         }
 
         foreach (var position in positionsToTry)
         {
-            foreach (var orientation in GetAllOrientations(tile))
+            foreach (var orientation in GetAllOrientations(tile.Value.Shape))
             {
-                if (CanPlace(position, orientation))
                 {
-                    PlaceTile(position, orientation);
-                    
-                    UpdateAvailablePositions(position);
-                    
-                    return;
+                    if (CanPlace(position, orientation))
+                    {
+                        PlaceTile(position, orientation, tile.Value.Id);
+
+                        UpdateAvailablePositions(position);
+
+                        return;
+                    }
                 }
             }
         }
 
         var allPositions = new List<Coordinate>();
-        
+
         for (var y = 0; y < _area.Height - 2; y++)
         {
             for (var x = 0; x < _area.Width - 2; x++)
@@ -302,21 +304,25 @@ public class Visualisation : VisualisationBase<PuzzleState>
         for (var i = allPositions.Count - 1; i > 0; i--)
         {
             var j = _random.Next(i + 1);
-            
+
             (allPositions[i], allPositions[j]) = (allPositions[j], allPositions[i]);
         }
 
         foreach (var position in allPositions)
         {
-            foreach (var orientation in GetAllOrientations(tile))
+            foreach (var orientation in GetAllOrientations(tile.Value.Shape))
             {
-                if (CanPlace(position, orientation))
                 {
-                    PlaceTile(position, orientation);
-                    
-                    UpdateAvailablePositions(position);
-                    
-                    return;
+                    {
+                        if (CanPlace(position, orientation))
+                        {
+                            PlaceTile(position, orientation, tile.Value.Id);
+
+                            UpdateAvailablePositions(position);
+
+                            return;
+                        }
+                    }
                 }
             }
         }
@@ -331,7 +337,7 @@ public class Visualisation : VisualisationBase<PuzzleState>
         _lastCompletion = gameTime.TotalGameTime.TotalMilliseconds;
     }
 
-    private void PlaceTile(Coordinate position, bool[][] tile)
+    private void PlaceTile(Coordinate position, bool[][] tile, int tileId)
     {
         for (var y = 0; y < 3; y++)
         {
@@ -339,7 +345,8 @@ public class Visualisation : VisualisationBase<PuzzleState>
             {
                 if (tile[y][x])
                 {
-                    _grid[position.Y + y][position.X + x] = _presentIndex;
+                    _grid[position.Y + y][position.X + x] = tileId;
+
                     _filledCells.Add((position.X + x, position.Y + y));
                 }
             }
@@ -350,8 +357,8 @@ public class Visualisation : VisualisationBase<PuzzleState>
     {
         _availablePositions.Remove(placed);
 
-        var offsets = new[] 
-        { 
+        var offsets = new[]
+        {
             (-3, 0), (3, 0), (0, -3), (0, 3),
             (-2, 0), (2, 0), (0, -2), (0, 2),
             (-1, 0), (1, 0), (0, -1), (0, 1),
@@ -362,14 +369,14 @@ public class Visualisation : VisualisationBase<PuzzleState>
         foreach (var (dx, dy) in offsets)
         {
             var newPos = new Coordinate(placed.X + dx, placed.Y + dy);
-            
-            if (newPos.X >= 0 && newPos.X <= _area.Width - 3 && newPos.Y >= 0 && newPos.Y <= _area.Height - 3 && !_availablePositions.Contains(newPos))
+
+            if (newPos.X >= 0 && newPos.X <= _area.Width - 3 && newPos.Y >= 0 && newPos.Y <= _area.Height - 3 && ! _availablePositions.Contains(newPos))
             {
                 var hasAdjacentFilled = false;
-                
-                for (var y = 0; y < 3 && !hasAdjacentFilled; y++)
+
+                for (var y = 0; y < 3 && ! hasAdjacentFilled; y++)
                 {
-                    for (var x = 0; x < 3 && !hasAdjacentFilled; x++)
+                    for (var x = 0; x < 3 && ! hasAdjacentFilled; x++)
                     {
                         if (_filledCells.Contains((newPos.X + x, newPos.Y + y)))
                         {
@@ -377,7 +384,7 @@ public class Visualisation : VisualisationBase<PuzzleState>
                         }
                     }
                 }
-                
+
                 if (hasAdjacentFilled)
                 {
                     _availablePositions.Add(newPos);
@@ -389,27 +396,27 @@ public class Visualisation : VisualisationBase<PuzzleState>
     private IEnumerable<bool[][]> GetAllOrientations(bool[][] tile)
     {
         var current = tile;
-        
+
         var startRotation = _random.Next(4);
-    
+
         for (var i = 0; i < startRotation; i++)
         {
             current = Rotate90(current);
         }
-    
+
         for (var i = 0; i < 4; i++)
         {
             yield return current;
-            
+
             current = Rotate90(current);
         }
-    
+
         current = FlipHorizontal(tile);
-        
+
         for (var i = 0; i < 4; i++)
         {
             yield return current;
-            
+
             current = Rotate90(current);
         }
     }
@@ -454,7 +461,7 @@ public class Visualisation : VisualisationBase<PuzzleState>
         return flipped;
     }
 
-    private bool[][] GetNextTile()
+    private (int Id, bool[][] Shape)? GetNextTile()
     {
         var startIndex = _presentIndex;
 
@@ -462,7 +469,7 @@ public class Visualisation : VisualisationBase<PuzzleState>
         {
             if (_area.PresentCounts[_presentIndex] > 0)
             {
-                var tile = _puzzleState.Tiles[_presentIndex];
+                var tile = (_presentIndex + 1, _puzzleState.Tiles[_presentIndex]);
 
                 _area.PresentCounts[_presentIndex]--;
 
@@ -472,7 +479,6 @@ public class Visualisation : VisualisationBase<PuzzleState>
             }
 
             _presentIndex = (_presentIndex + 1) % _area.PresentCounts.Length;
-            
         } while (_presentIndex != startIndex);
 
         return null;
