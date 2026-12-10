@@ -8,7 +8,7 @@ public class Part1 : Base
     protected override long ProcessRegion(ReadOnlySpan<string> region)
     {
         var distances = BuildDistanceMap(region);
-        
+
         var robots = FindRobots(region);
 
         var result = 0L;

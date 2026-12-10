@@ -10,8 +10,10 @@ public class Part1 : Base
     private readonly IVisualiser<PuzzleState> _visualiser;
 
     private readonly PuzzleState _puzzleState;
-    
-    public Part1() { }
+
+    public Part1()
+    {
+    }
 
     public Part1(IVisualiser<PuzzleState> visualiser)
     {
@@ -25,7 +27,7 @@ public class Part1 : Base
         var areas = new Dictionary<int, int>();
 
         var i = 0;
-        
+
         for (;; i += 5)
         {
             if (Input[i][1] != ':')
@@ -34,7 +36,7 @@ public class Part1 : Base
             }
 
             var area = 0;
-            
+
             for (var y = 1; y < 4; y++)
             {
                 for (var x = 0; x < 3; x++)
@@ -46,11 +48,11 @@ public class Part1 : Base
             if (_visualiser != null)
             {
                 var tile = new bool[3][];
-                
+
                 for (var y = 1; y < 4; y++)
                 {
                     var row = new bool[3];
-                    
+
                     for (var x = 0; x < 3; x++)
                     {
                         row[x] = Input[i + y][x] == '#';
@@ -58,7 +60,7 @@ public class Part1 : Base
 
                     tile[y - 1] = row;
                 }
-                
+
                 _puzzleState.Tiles.Add(tile);
             }
 

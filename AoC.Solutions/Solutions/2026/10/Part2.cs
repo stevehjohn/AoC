@@ -9,11 +9,11 @@ namespace AoC.Solutions.Solutions._2026._10;
 public class Part2 : Base
 {
     private int[] _distanceMap;
-    
+
     private int _bits;
-    
+
     private int _mask;
-    
+
     private int _robotCount;
 
     private readonly PriorityQueue<(UInt128 State, int Steps), int> _queue = new();
@@ -27,10 +27,10 @@ public class Part2 : Base
         var positions = FindRobots(region);
 
         _robotCount = positions.Length;
-        
-        _bits = BitOperations.Log2((uint)(_distanceMap.Length - 1)) + 1;
-        
-        _mask = (int)((1U << _bits) - 1);
+
+        _bits = BitOperations.Log2((uint) (_distanceMap.Length - 1)) + 1;
+
+        _mask = (int) ((1U << _bits) - 1);
 
         if (_bits * _robotCount > 128)
         {
@@ -38,16 +38,16 @@ public class Part2 : Base
         }
 
         _queue.Clear();
-        
+
         _visited.Clear();
 
         UInt128 state = 0;
-        
+
         var cost = 0;
 
         for (var i = 0; i < positions.Length; i++)
         {
-            state |= (UInt128)(uint)positions[i] << (i * _bits);
+            state |= (UInt128) (uint) positions[i] << (i * _bits);
 
             cost = Math.Max(cost, _distanceMap[positions[i]]);
         }
@@ -81,7 +81,7 @@ public class Part2 : Base
         foreach (var direction in Directions)
         {
             var offset = direction.X + direction.Y * Width;
-            
+
             var cost = 0;
 
             UInt128 newState = 0;
@@ -90,7 +90,7 @@ public class Part2 : Base
 
             for (var i = 0; i < _robotCount; i++)
             {
-                var position = (int)(remaining & (uint)_mask);
+                var position = (int) (remaining & (uint) _mask);
 
                 remaining >>= _bits;
 
@@ -101,7 +101,7 @@ public class Part2 : Base
                     newPosition = position;
                 }
 
-                newState |= (UInt128)(uint)newPosition << (i * _bits);
+                newState |= (UInt128) (uint) newPosition << (i * _bits);
 
                 cost = Math.Max(cost, _distanceMap[newPosition]);
             }
