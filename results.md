@@ -574,9 +574,10 @@ Tests performed on a 2023 MacBook Pro.
  2026  8.1: 2μs           Word pass
  2026  8.2: 2μs           
  2026  9.1: 774μs         Peaceful parlour
- 2026  9.2: 3,084μs       
+ 2026  9.2: 2,766μs       
+ 2026 10.1: 160μs         Icy Expanse
             -------------
-            30.574ms     
+            30.416ms     
 
- 532 puzzles solved in 3.303s, stars awarded: 542.
+ 533 puzzles solved in 3.303s, stars awarded: 543.
 ```
