@@ -106,6 +106,6 @@ public abstract class Base : Solution
             }
         }
 
-        return robots.ToArray();
+        return [.. robots];
     }
 }
