@@ -215,8 +215,8 @@ public class Visualisation : VisualisationBase<PuzzleState>
 
     private static Color GetTileColor(int tileId)
     {
-        var hue = tileId * 137.508f % 360;
-
+        var hue = (tileId - 1) * 60f;
+        
         return ColorFromHsv(hue, 0.7f, 0.9f);
     }
 
