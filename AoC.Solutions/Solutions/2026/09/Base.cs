@@ -1,4 +1,5 @@
 using System.Numerics;
+using AoC.Solutions.Exceptions;
 using AoC.Solutions.Infrastructure;
 
 namespace AoC.Solutions.Solutions._2026._09;
@@ -24,14 +25,14 @@ public abstract class Base : Solution
     private int[] _offsets;
 
     private int _stride;
-
+    
     protected long Solve(bool complete)
     {
         var board = Initialise();
 
         if (complete)
         {
-            board = Search(board) ?? throw new InvalidOperationException("No solution");
+            board = Search(board) ?? throw new PuzzleException("No solution");
         }
         else
         {
@@ -39,7 +40,7 @@ public abstract class Base : Solution
 
             if (! PropagateLocal(board, queue, queued))
             {
-                throw new InvalidOperationException("No solution");
+                throw new PuzzleException("No solution");
             }
         }
 

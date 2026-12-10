@@ -14,6 +14,8 @@ public abstract class Base : Solution
         (1, 0)
     ];
 
+    protected int Width;
+
     public override string GetAnswer()
     {
         var input = Input.AsSpan();
@@ -40,11 +42,11 @@ public abstract class Base : Solution
 
     protected abstract long ProcessRegion(ReadOnlySpan<string> region);
 
-    protected static int[] BuildDistanceMap(ReadOnlySpan<string> region)
+    protected int[] BuildDistanceMap(ReadOnlySpan<string> region)
     {
-        var width = region[0].Length;
+        Width = region[0].Length;
         
-        var distances = new int[width * region.Length];
+        var distances = new int[Width * region.Length];
 
         Array.Fill(distances, -1);
 
@@ -52,11 +54,11 @@ public abstract class Base : Solution
 
         for (var y = 0; y < region.Length; y++)
         {
-            for (var x = 0; x < width; x++)
+            for (var x = 0; x < Width; x++)
             {
                 if (region[y][x] == 'S')
                 {
-                    distances[y * width + x] = 0;
+                    distances[y * Width + x] = 0;
                     
                     queue.Enqueue((x, y));
                 }
@@ -65,7 +67,7 @@ public abstract class Base : Solution
 
         while (queue.TryDequeue(out var current))
         {
-            var distance = distances[current.Y * width + current.X];
+            var distance = distances[current.Y * Width + current.X];
 
             foreach (var (dx, dy) in Directions)
             {
@@ -73,7 +75,7 @@ public abstract class Base : Solution
                 
                 var ny = current.Y + dy;
 
-                var index = ny * width + nx;
+                var index = ny * Width + nx;
 
                 if (distances[index] != -1 || region[ny][nx] == '#')
                 {

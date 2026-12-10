@@ -364,7 +364,7 @@ Tests performed on a 2023 MacBook Pro.
  2021 20.1: 1,103μs       NCIS image enhancement
  2021 20.2: 2,163μs       
  2021 21.1: 12μs          Quantum dice
- 2021 21.2: 16,105μs      
+ 2021 21.2: 15,987μs      
  2021 22.1: 1,877μs       Reactor reboot
  2021 22.2: 23,586μs      
  2021 23.1: 43,107μs      Hotel amphipod
@@ -373,7 +373,7 @@ Tests performed on a 2023 MacBook Pro.
  2021 24.2: 1μs           
  2021 25.1: 24,301μs      Landing among the cucumbers
             -------------
-            303.130ms    
+            303.012ms    
 
  2022  1.1: 20μs          Calorie counting
  2022  1.2: 29μs          
@@ -522,14 +522,14 @@ Tests performed on a 2023 MacBook Pro.
  2024 21.1: 634μs         Keypad conundrum
  2024 21.2: 3,638μs       
  2024 22.1: 165μs         Monkey market
- 2024 22.2: 16,305μs      
- 2024 23.1: 233μs         LAN party
+ 2024 22.2: 16,181μs      
+ 2024 23.1: 229μs         LAN party
  2024 23.2: 976μs         
  2024 24.1: 329μs         Crossed wires
  2024 24.2: 225μs         
  2024 25.1: 110μs         Code chronicle
             -------------
-            162.508ms    
+            162.380ms    
 
  2025  1.1: 98μs          Secret entrance
  2025  1.2: 78μs          
@@ -550,12 +550,12 @@ Tests performed on a 2023 MacBook Pro.
  2025  9.1: 152μs         Movie theater
  2025  9.2: 7,073μs       
  2025 10.1: 1,485μs       Factory
- 2025 10.2: 18,581μs      
+ 2025 10.2: 18,508μs      
  2025 11.1: 139μs         Reactor
  2025 11.2: 520μs         
  2025 12.1: 276μs         Christmas tree farm
             -------------
-            49.986ms     
+            49.913ms     
 
  2026  1.1: 15μs          Dusty shed
  2026  1.2: 14μs          
@@ -564,20 +564,21 @@ Tests performed on a 2023 MacBook Pro.
  2026  3.1: 117μs         Foggy forest
  2026  3.2: 2,897μs       
  2026  4.1: 188μs         Perilous pier
- 2026  4.2: 14,595μs      
+ 2026  4.2: 14,432μs      
  2026  5.1: 12μs          Rhythmic factory
  2026  5.2: 1,118μs       
  2026  6.1: 1,294μs       Obscured airfield
- 2026  6.2: 616μs         
+ 2026  6.2: 607μs         
  2026  7.1: 109μs         Lava flows
- 2026  7.2: 5,722μs       
+ 2026  7.2: 5,188μs       
  2026  8.1: 2μs           Word pass
  2026  8.2: 2μs           
  2026  9.1: 774μs         Peaceful parlour
  2026  9.2: 2,766μs       
- 2026 10.1: 160μs         Icy Expanse
+ 2026 10.1: 160μs         Icy expanse
+ 2026 10.2: 212,970μs     
             -------------
-            30.416ms     
+            242.680ms    
 
- 533 puzzles solved in 3.303s, stars awarded: 543.
+ 534 puzzles solved in 3.515s, stars awarded: 544.
 ```
