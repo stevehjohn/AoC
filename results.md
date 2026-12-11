@@ -575,10 +575,11 @@ Tests performed on a 2023 MacBook Pro.
  2026  8.2: 2μs           
  2026  9.1: 774μs         Peaceful parlour
  2026  9.2: 2,766μs       
- 2026 10.1: 154μs         Icy expanse
+ 2026 10.1: 152μs         Icy expanse
  2026 10.2: 56,182μs      
+ 2026 11.1: 18μs          Sprawling warehouse
             -------------
-            85.835ms     
+            85.851ms     
 
- 534 puzzles solved in 3.357s, stars awarded: 544.
+ 535 puzzles solved in 3.357s, stars awarded: 545.
 ```
