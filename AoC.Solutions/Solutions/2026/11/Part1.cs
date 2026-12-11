@@ -24,7 +24,7 @@ public class Part1 : Base
         if (parts.Length > 3)
         {
             var operand = long.Parse(parts[6]);
-                
+
             switch (parts[5][0])
             {
                 case '<':
@@ -34,7 +34,7 @@ public class Part1 : Base
                     }
 
                     break;
-                
+
                 case '>':
                     if (accumulator <= operand)
                     {
