@@ -578,9 +578,10 @@ Tests performed on a 2023 MacBook Pro.
  2026 10.1: 151μs         Icy expanse
  2026 10.2: 56,182μs      
  2026 11.1: 18μs          Sprawling warehouse
- 2026 11.2: 28,164μs      
+ 2026 11.2: 26,767μs      
+ 2026 12.1: 36,802μs      Unfathomable workshop
             -------------
-            114.014ms    
+            149.419ms    
 
- 536 puzzles solved in 3.385s, stars awarded: 546.
+ 537 puzzles solved in 3.421s, stars awarded: 548.
 ```
