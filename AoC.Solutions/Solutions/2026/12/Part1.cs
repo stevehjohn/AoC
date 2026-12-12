@@ -15,11 +15,8 @@ public class Part1 : Base
 
     public override string GetAnswer()
     {
-        return Solve(8).ToString();
-    }
-
-    protected long Solve(int expansions)
-    {
+        const long expansions = 8L;
+        
         var rooms = Parse();
 
         long size = rooms['T'].Mundane.Length;
@@ -49,14 +46,13 @@ public class Part1 : Base
 
         foreach (var path in paths['T'])
         {
-            if ((path.From.X == 0 && path.To.X == size - 1) ||
-                (path.To.X == 0 && path.From.X == size - 1))
+            if ((path.From.X == 0 && path.To.X == size - 1) || (path.To.X == 0 && path.From.X == size - 1))
             {
                 best = Math.Min(best, path.Cost);
             }
         }
 
-        return best;
+        return best.ToString();
     }
 
     private Dictionary<char, Room> Parse()
@@ -77,29 +73,23 @@ public class Part1 : Base
 
             var mundane = new List<string>();
 
-            while (index < lines.Length &&
-                   lines[index][0] != '#' &&
-                   lines[index][0] != '.')
+            while (index < lines.Length && lines[index][0] != '#' && lines[index][0] != '.')
             {
                 recursive.Add(lines[index++]);
             }
 
-            while (index < lines.Length &&
-                   (lines[index][0] == '#' ||
-                    lines[index][0] == '.'))
+            while (index < lines.Length && (lines[index][0] == '#' || lines[index][0] == '.'))
             {
                 mundane.Add(lines[index++]);
             }
 
-            rooms.Add(name, new Room(
-                recursive.ToArray(),
-                mundane.ToArray()));
+            rooms.Add(name, new Room([.. recursive], [.. mundane]));
         }
 
         return rooms;
     }
 
-    private List<Path> BuildMundane(string[] grid)
+    private static List<Path> BuildMundane(string[] grid)
     {
         var size = grid.Length;
 
@@ -131,10 +121,7 @@ public class Part1 : Base
         return Compress(graph, size);
     }
 
-    private List<Path> Expand(
-        string[] grid,
-        Dictionary<char, List<Path>> paths,
-        long size)
+    private static List<Path> Expand(string[] grid, Dictionary<char, List<Path>> paths, long size)
     {
         var graph = new Dictionary<Point, List<Edge>>();
 
@@ -148,20 +135,14 @@ public class Part1 : Base
 
                 foreach (var path in paths[grid[y][x]])
                 {
-                    var from = new Point(
-                        path.From.X + offsetX,
-                        path.From.Y + offsetY);
+                    var from = new Point(path.From.X + offsetX, path.From.Y + offsetY);
 
-                    var to = new Point(
-                        path.To.X + offsetX,
-                        path.To.Y + offsetY);
+                    var to = new Point(path.To.X + offsetX, path.To.Y + offsetY);
 
                     AddEdge(graph, from, to, path.Cost);
                 }
             }
         }
-
-        // Connect doorways belonging to adjacent rooms.
 
         foreach (var point in graph.Keys)
         {
@@ -189,18 +170,13 @@ public class Part1 : Base
         return Compress(graph, size * grid.Length);
     }
 
-    private List<Path> Compress(
-        Dictionary<Point, List<Edge>> graph,
-        long size)
+    private static List<Path> Compress(Dictionary<Point, List<Edge>> graph, long size)
     {
         var boundary = new List<Point>();
 
         foreach (var point in graph.Keys)
         {
-            if (point.X == 0 ||
-                point.Y == 0 ||
-                point.X == size - 1 ||
-                point.Y == size - 1)
+            if (point.X == 0 || point.Y == 0 || point.X == size - 1 || point.Y == size - 1)
             {
                 boundary.Add(point);
             }
@@ -228,9 +204,7 @@ public class Part1 : Base
         return paths;
     }
 
-    private Dictionary<Point, long> Dijkstra(
-        Dictionary<Point, List<Edge>> graph,
-        Point start)
+    private static Dictionary<Point, long> Dijkstra(Dictionary<Point, List<Edge>> graph, Point start)
     {
         var distances = new Dictionary<Point, long>();
 
@@ -251,8 +225,7 @@ public class Part1 : Base
             {
                 var nextCost = cost + edge.Cost;
 
-                if (distances.TryGetValue(edge.To, out var previous) &&
-                    previous <= nextCost)
+                if (distances.TryGetValue(edge.To, out var previous) && previous <= nextCost)
                 {
                     continue;
                 }
@@ -266,11 +239,7 @@ public class Part1 : Base
         return distances;
     }
 
-    private void AddEdge(
-        Dictionary<Point, List<Edge>> graph,
-        Point from,
-        Point to,
-        long cost)
+    private static void AddEdge(Dictionary<Point, List<Edge>> graph, Point from, Point to, long cost)
     {
         if (! graph.TryGetValue(from, out var fromEdges))
         {
