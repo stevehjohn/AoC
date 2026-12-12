@@ -3,16 +3,8 @@ using JetBrains.Annotations;
 namespace AoC.Solutions.Solutions._2026._12;
 
 [UsedImplicitly]
-public class Part1 : Base
+public partial class Part1 : Base
 {
-    private record Room(string[] Recursive, string[] Mundane);
-
-    private readonly record struct Point(long X, long Y);
-
-    private readonly record struct Edge(Point To, long Cost);
-
-    private readonly record struct Path(Point From, Point To, long Cost);
-
     public override string GetAnswer()
     {
         const long expansions = 8L;
